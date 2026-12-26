@@ -30,7 +30,66 @@
   .pane { display: none; }
   .pane.active { display: block; }
 
-  /* Tab 1 */
+  /* Slider block */
+  .slider-card {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 12px;
+  }
+  .slider-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .slider-label { font-size: 13px; font-weight: 700; }
+  .slider-big { font-size: 18px; font-weight: 800; color: var(--primary); }
+  .slider-input {
+    width: 100%; height: 8px; accent-color: var(--primary); cursor: pointer;
+  }
+  .slider-ticks {
+    display: flex; justify-content: space-between; margin-top: 4px;
+    font-size: 11px; color: var(--muted-foreground, var(--muted));
+  }
+
+  .chart-wrap {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 10px;
+  }
+
+  /* 3-bucket distribution bar */
+  .dist-box {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 10px;
+  }
+  .dist-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12px; margin-bottom: 6px;
+  }
+  .dist-bar {
+    height: 22px; border-radius: 6px; overflow: hidden; display: flex;
+    background: var(--card); border: 1px solid var(--border);
+  }
+  .seg {
+    height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 700; color: #fff; white-space: nowrap;
+    transition: width 0.12s ease;
+  }
+  .seg.zero { background: var(--destructive, #ef4444); }
+  .seg.mid { background: var(--success, #10b981); }
+  .seg.full { background: var(--primary, #3b82f6); }
+  .dist-legend {
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px;
+    font-size: 11.5px; color: var(--muted-foreground, var(--muted));
+  }
+  .lg { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .stat-label { font-size: 11px; color: var(--muted-foreground, var(--muted)); }
+  .stat-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+  .stat-hint { font-size: 10.5px; color: var(--muted-foreground, var(--muted)); margin-top: 1px; }
+
+  /* Tab 1: Quiz */
   .tag {
     display: inline-block; font-size: 11.5px; font-weight: 700;
     padding: 3px 9px; border-radius: 999px;
@@ -57,113 +116,96 @@
   }
   .sim-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
   .sim-title { font-size: 13px; font-weight: 700; }
-  .sim-sub { font-size: 11.5px; color: var(--muted-foreground, var(--muted)); }
   .sim-btn {
     background: var(--primary); color: var(--primary-foreground, #fff);
     border: none; border-radius: 7px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .sim-btn.sec { background: var(--secondary); color: var(--foreground); border: 1px solid var(--border); }
-  .grid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; margin-bottom: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
   @media (max-width: 520px) { .grid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
   .cell { height: 21px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; }
   .cell.H { background: var(--destructive, #ef4444); color: #fff; opacity: 0.86; }
   .cell.T { background: var(--success, #10b981); color: #fff; opacity: 0.78; }
   .cell.streak { opacity: 1; box-shadow: 0 0 0 2px var(--warning, #f59e0b); }
-
-  /* Tab 2: Truncation Experiment */
-  .trunc-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-  .preset-btn {
-    background: var(--secondary); color: var(--foreground); border: 1px solid var(--border);
-    border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
-  .preset-btn.active { background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary); }
-  .chart-wrap {
-    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 12px; margin-bottom: 12px;
-  }
-  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
-  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
-  .stat { background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 9px 11px; }
-  .stat-label { font-size: 11px; color: var(--muted-foreground, var(--muted)); }
-  .stat-val { font-size: 17px; font-weight: 800; margin-top: 2px; }
-  .stat-hint { font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 2px; }
-  .takeaway {
-    font-size: 12.5px; padding: 9px 12px; border-radius: 8px;
-    background: var(--secondary); border-left: 3px solid var(--primary);
-  }
 </style>
 </head>
 <body>
 <div class="panel">
   <div class="tabs">
-    <button class="tab-btn active" data-tab="t2">📉 截断实验：为什么 3 次只有 41.7%，1000 次回到 50%</button>
+    <button class="tab-btn active" data-tab="t2">🎚️ 拖动滑块：看截断次数从 3 次拉到 1000 次</button>
     <button class="tab-btn" data-tab="t1">🧪 课前盲猜：100 次抛硬币会连出 6 次吗</button>
   </div>
 
-  <!-- TAB 2: Default active for this verification turn so user immediately drags/clicks N=3..1000 -->
+  <!-- TAB 2: Continuous Slider -->
   <div class="pane active" id="t2">
-    <div class="trunc-head">
-      <div>
-        <div class="sim-title">点下面的截断次数，亲眼看“按每局平均”怎么从 41.7% 一路爬回 50%</div>
-        <div class="sim-sub">规则完全不变，硬币 100% 公平，唯一改变的只有“每局抛几次就截断”</div>
+    <div class="slider-card">
+      <div class="slider-top">
+        <div class="slider-label">左右拖动滑块，改变“每局抛几次就截断”</div>
+        <div class="slider-big">每局抛 <span id="nDisp">3</span> 次</div>
       </div>
-      <button class="sim-btn sec" id="btnRerun">重跑 1000 局</button>
-    </div>
-
-    <div class="preset-row" id="presetRow">
-      <button class="preset-btn active" data-n="3">截断在 3 次</button>
-      <button class="preset-btn" data-n="4">截断在 4 次</button>
-      <button class="preset-btn" data-n="10">截断在 10 次</button>
-      <button class="preset-btn" data-n="30">截断在 30 次</button>
-      <button class="preset-btn" data-n="100">截断在 100 次</button>
-      <button class="preset-btn" data-n="1000">拉长到 1000 次</button>
+      <input id="nRange" class="slider-input" type="range" min="0" max="14" step="1" value="0">
+      <div class="slider-ticks">
+        <span>3次（截断最短）</span>
+        <span>10次</span>
+        <span>30次</span>
+        <span>100次</span>
+        <span>1000次（几乎不截断）</span>
+      </div>
     </div>
 
     <div class="chart-wrap">
-      <svg id="curveSvg" viewBox="0 0 660 155" width="100%" height="155" style="display:block;">
-        <!-- 50% reference line -->
-        <line x1="48" y1="26" x2="640" y2="26" stroke="var(--success, #10b981)" stroke-width="1.5" stroke-dasharray="5,4"/>
-        <text x="52" y="20" fill="var(--success, #10b981)" font-size="11" font-weight="700">真实公平基准：50.0%</text>
-        <!-- Y axis labels -->
-        <text x="42" y="30" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">50%</text>
-        <text x="42" y="76" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">45%</text>
-        <text x="42" y="122" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">40%</text>
-        <line x1="48" y1="122" x2="640" y2="122" stroke="var(--border, #334155)" stroke-width="1"/>
-        <!-- Curve path connecting exact/known points: N=3(41.67), 4(40.48), 10(44.54), 30(48.3), 100(49.5), 1000(49.95) -->
-        <polyline fill="none" stroke="var(--warning, #f59e0b)" stroke-width="2.5"
-          points="85,106.6 190,117.6 295,80.2 400,45.6 505,34.6 610,26.5"/>
-        <!-- Interactive nodes injected by JS -->
-        <g id="nodesLayer"></g>
+      <svg id="curveSvg" viewBox="0 0 660 142" width="100%" height="142" style="display:block;">
+        <line x1="46" y1="24" x2="640" y2="24" stroke="var(--success, #10b981)" stroke-width="1.5" stroke-dasharray="5,4"/>
+        <text x="52" y="17" fill="var(--success, #10b981)" font-size="11" font-weight="700">公平硬币真实概率：50.0%</text>
+        <text x="40" y="28" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">50%</text>
+        <text x="40" y="72" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">45%</text>
+        <text x="40" y="116" fill="var(--muted-foreground, #94a3b8)" font-size="10.5" text-anchor="end">40%</text>
+        <line x1="46" y1="116" x2="640" y2="116" stroke="var(--border, #334155)" stroke-width="1"/>
+        <polyline id="curveLine" fill="none" stroke="var(--warning, #f59e0b)" stroke-width="2.5"/>
+        <g id="activeLayer"></g>
       </svg>
+    </div>
+
+    <div class="dist-box">
+      <div class="dist-head">
+        <strong>1000 局结果构成：拖动滑块看“吃 0% 的红块”怎么缩水</strong>
+        <span id="distNote" style="color:var(--muted-foreground,var(--muted));"></span>
+      </div>
+      <div class="dist-bar">
+        <div id="segZero" class="seg zero"></div>
+        <div id="segMid" class="seg mid"></div>
+        <div id="segFull" class="seg full"></div>
+      </div>
+      <div class="dist-legend">
+        <span class="lg"><i class="sw" style="background:var(--destructive,#ef4444);"></i>整局直接吃 0%（<strong id="lgZero"></strong>）</span>
+        <span class="lg"><i class="sw" style="background:var(--success,#10b981);"></i>落在中间区（<strong id="lgMid"></strong>）</span>
+        <span class="lg"><i class="sw" style="background:var(--primary,#3b82f6);"></i>整局拿满 100%（<strong id="lgFull"></strong>）</span>
+      </div>
     </div>
 
     <div class="stats">
       <div class="stat">
-        <div class="stat-label">当前每局截断次数</div>
+        <div class="stat-label">每局截断次数</div>
         <div class="stat-val" id="curNVal">3 次</div>
-        <div class="stat-hint" id="curNHint">每局只剩 1–2 次正面后机会</div>
+        <div class="stat-hint">往右拖看截断放开</div>
       </div>
       <div class="stat">
-        <div class="stat-label">各局比例的平均值</div>
+        <div class="stat-label">各局比例的理论均值</div>
         <div class="stat-val" id="curMeanVal">41.7%</div>
-        <div class="stat-hint" id="curSimVal">1000 局现场实测：-</div>
+        <div class="stat-hint" id="curGapVal">比 50% 低了 8.3 个百分点</div>
       </div>
       <div class="stat">
-        <div class="stat-label">整局直接吃 0% 的比例</div>
-        <div class="stat-val" id="zeroPctVal">50.0%</div>
-        <div class="stat-hint">短局吃 0% 太多，封顶 100% 补不回</div>
+        <div class="stat-label">吃 0% 短局 vs 拿满 100%</div>
+        <div class="stat-val" id="ratioVal">50% vs 33%</div>
+        <div class="stat-hint">红块比蓝块大，就把均分拽低了</div>
       </div>
     </div>
-
-    <div class="takeaway" id="truncTakeaway"></div>
   </div>
 
-  <!-- TAB 1: Spoiler-free Quiz + 100 coin runs -->
+  <!-- TAB 1: Spoiler-free Quiz -->
   <div class="pane" id="t1">
     <div class="tag">🧪 课前 10 秒盲猜（先选，再翻牌揭秘）</div>
     <div class="q-title">拿一枚完全公平的硬币连续抛 100 次，至少出现一次“连续 6 次正面”或“连续 6 次反面”的概率大概有多大？</div>
-    <div class="q-desc">直接凭第一感觉点一个选项，点完公布精确答案并解锁 100 次抛硬币模拟器。</div>
+    <div class="q-desc">凭第一感觉点一个选项，点完公布精确答案并解锁 100 次抛硬币模拟器。</div>
     <div class="opts" id="opts">
       <button class="opt-btn" data-opt="A">A. 不到 10%（太少见了，八成有猫腻）</button>
       <button class="opt-btn" data-opt="B">B. 30% 左右（偶尔能撞见一回）</button>
@@ -173,9 +215,7 @@
     <div class="reveal-box" id="revealBox">
       <div class="result-banner" id="resultBanner"></div>
       <div class="sim-head">
-        <div>
-          <div class="sim-title">🎲 100 次纯随机抛硬币（黄框 = 最长连庄，红 = 涨，绿 = 跌）</div>
-        </div>
+        <div class="sim-title">🎲 100 次纯随机抛硬币（黄框 = 最长连庄，红 = 涨，绿 = 跌）</div>
         <button class="sim-btn" id="btnRoll">再抛一组</button>
       </div>
       <div class="grid" id="grid"></div>
@@ -194,114 +234,76 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   });
 });
 
-// Tab 2: Truncation data & live 1000-trial simulator
-const pointsData = [
-  { n: 3, x: 85, mean: 41.67, label: '3次', hint: '每局只剩 1–2 次机会' },
-  { n: 4, x: 190, mean: 40.48, label: '4次', hint: '偏差探底点（40.5%）' },
-  { n: 10, x: 295, mean: 44.54, label: '10次', hint: '极端 0% 短局开始变少' },
-  { n: 30, x: 400, mean: 48.30, label: '30次', hint: '已经快速靠近 50%' },
-  { n: 100, x: 505, mean: 49.50, label: '100次', hint: '截断影响几乎消失' },
-  { n: 1000, x: 610, mean: 49.95, label: '1000次', hint: '与真实 50% 几乎无差别' }
+// Pre-verified exact/high-precision curve steps from N=3 to N=1000
+const steps = [
+  { n: 3,    mean: 41.67, zero: 50.0, full: 33.3 },
+  { n: 4,    mean: 40.48, zero: 42.9, full: 21.4 },
+  { n: 5,    mean: 40.83, zero: 36.7, full: 13.3 },
+  { n: 6,    mean: 41.61, zero: 30.6, full: 8.1  },
+  { n: 8,    mean: 43.25, zero: 20.9, full: 2.8  },
+  { n: 10,   mean: 44.54, zero: 13.9, full: 0.9  },
+  { n: 15,   mean: 46.43, zero: 4.9,  full: 0.0  },
+  { n: 20,   mean: 47.42, zero: 1.7,  full: 0.0  },
+  { n: 30,   mean: 48.31, zero: 0.2,  full: 0.0  },
+  { n: 50,   mean: 49.00, zero: 0.0,  full: 0.0  },
+  { n: 80,   mean: 49.38, zero: 0.0,  full: 0.0  },
+  { n: 100,  mean: 49.50, zero: 0.0,  full: 0.0  },
+  { n: 200,  mean: 49.75, zero: 0.0,  full: 0.0  },
+  { n: 500,  mean: 49.90, zero: 0.0,  full: 0.0  },
+  { n: 1000, mean: 49.95, zero: 0.0,  full: 0.0  }
 ];
 
-function yFor(pct) { return 26 + (50 - pct) * 9.2; }
+function xForIdx(i) { return 64 + (i / (steps.length - 1)) * 560; }
+function yForPct(pct) { return 24 + (50 - pct) * 8.8; }
 
-let currentN = 3;
+// Draw static curve polyline once
+document.getElementById('curveLine').setAttribute(
+  'points',
+  steps.map((s, i) => `${xForIdx(i).toFixed(1)},${yForPct(s.mean).toFixed(1)}`).join(' ')
+);
 
-function runSim(n) {
-  const trials = n >= 1000 ? 300 : 1000;
-  let valid = 0, sumProp = 0, zeroCount = 0;
-  for (let t = 0; t < trials; t++) {
-    let followTotal = 0, followH = 0;
-    let prev = Math.random() < 0.5 ? 1 : 0;
-    for (let i = 1; i < n; i++) {
-      const cur = Math.random() < 0.5 ? 1 : 0;
-      if (prev === 1) {
-        followTotal++;
-        if (cur === 1) followH++;
-      }
-      prev = cur;
-    }
-    if (followTotal > 0) {
-      valid++;
-      const p = followH / followTotal;
-      sumProp += p;
-      if (p === 0) zeroCount++;
-    }
-  }
-  return {
-    simMean: (sumProp / valid) * 100,
-    zeroPct: (zeroCount / valid) * 100,
-    trials
-  };
+const nRange = document.getElementById('nRange');
+
+function renderStep(idx) {
+  const s = steps[idx];
+  const mid = Math.max(0, 100 - s.zero - s.full);
+
+  document.getElementById('nDisp').textContent = s.n;
+  document.getElementById('curNVal').textContent = s.n + ' 次';
+  document.getElementById('curMeanVal').textContent = s.mean.toFixed(1) + '%';
+  const gap = (50 - s.mean).toFixed(1);
+  document.getElementById('curGapVal').textContent = gap > 0.1 ? `比 50% 低了 ${gap} 个百分点` : '已基本回到 50%';
+  document.getElementById('ratioVal').textContent = `${s.zero.toFixed(0)}% vs ${s.full.toFixed(0)}%`;
+
+  // Distribution stacked bar
+  const segZero = document.getElementById('segZero');
+  const segMid = document.getElementById('segMid');
+  const segFull = document.getElementById('segFull');
+  segZero.style.width = s.zero + '%';
+  segMid.style.width = mid + '%';
+  segFull.style.width = s.full + '%';
+  segZero.textContent = s.zero >= 12 ? `0% (${s.zero.toFixed(0)}%)` : '';
+  segMid.textContent = mid >= 16 ? `中间正常区 (${mid.toFixed(0)}%)` : '';
+  segFull.textContent = s.full >= 12 ? `100% (${s.full.toFixed(0)}%)` : '';
+
+  document.getElementById('lgZero').textContent = s.zero.toFixed(1) + '%';
+  document.getElementById('lgMid').textContent = mid.toFixed(1) + '%';
+  document.getElementById('lgFull').textContent = s.full.toFixed(1) + '%';
+  document.getElementById('distNote').textContent = s.zero > 5 ? '红块明显大过蓝块' : '极端短局基本消失';
+
+  // Active point on SVG
+  const g = document.getElementById('activeLayer');
+  const cx = xForIdx(idx), cy = yForPct(s.mean);
+  g.innerHTML = `
+    <line x1="${cx}" y1="${cy}" x2="${cx}" y2="116" stroke="var(--primary,#3b82f6)" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <circle cx="${cx}" cy="${cy}" r="7" fill="var(--primary,#3b82f6)" stroke="var(--card,#0f172a)" stroke-width="2"/>
+    <text x="${Math.min(605, Math.max(82, cx))}" y="${cy - 11}" text-anchor="middle" font-size="12" font-weight="800" fill="var(--foreground,#f8fafc)">N=${s.n} → ${s.mean.toFixed(1)}%</text>
+    <text x="${Math.min(615, Math.max(68, cx))}" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary,#3b82f6)">${s.n}次</text>
+  `;
 }
 
-function drawNodes(selectedN) {
-  const g = document.getElementById('nodesLayer');
-  g.innerHTML = '';
-  pointsData.forEach(pt => {
-    const cy = yFor(pt.mean);
-    const active = pt.n === selectedN;
-    const ns = 'http://www.w3.org/2000/svg';
-    const c = document.createElementNS(ns, 'circle');
-    c.setAttribute('cx', pt.x);
-    c.setAttribute('cy', cy);
-    c.setAttribute('r', active ? 7 : 4.5);
-    c.setAttribute('fill', active ? 'var(--primary, #3b82f6)' : 'var(--warning, #f59e0b)');
-    c.setAttribute('stroke', 'var(--card, #0f172a)');
-    c.setAttribute('stroke-width', '2');
-    c.style.cursor = 'pointer';
-    c.addEventListener('click', () => selectN(pt.n));
-    g.appendChild(c);
-
-    const tVal = document.createElementNS(ns, 'text');
-    tVal.setAttribute('x', pt.x);
-    tVal.setAttribute('y', cy - (active ? 11 : 9));
-    tVal.setAttribute('text-anchor', 'middle');
-    tVal.setAttribute('font-size', active ? '11.5' : '10');
-    tVal.setAttribute('font-weight', active ? '800' : '600');
-    tVal.setAttribute('fill', active ? 'var(--foreground, #f8fafc)' : 'var(--muted-foreground, #94a3b8)');
-    tVal.textContent = pt.mean.toFixed(1) + '%';
-    g.appendChild(tVal);
-
-    const tX = document.createElementNS(ns, 'text');
-    tX.setAttribute('x', pt.x);
-    tX.setAttribute('y', 142);
-    tX.setAttribute('text-anchor', 'middle');
-    tX.setAttribute('font-size', '11');
-    tX.setAttribute('font-weight', active ? '800' : '500');
-    tX.setAttribute('fill', active ? 'var(--primary, #3b82f6)' : 'var(--muted-foreground, #94a3b8)');
-    tX.textContent = pt.label;
-    g.appendChild(tX);
-  });
-}
-
-function selectN(n) {
-  currentN = n;
-  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === n));
-  const pt = pointsData.find(p => p.n === n);
-  const res = runSim(n);
-  drawNodes(n);
-
-  document.getElementById('curNVal').textContent = n + ' 次';
-  document.getElementById('curNHint').textContent = pt.hint;
-  document.getElementById('curMeanVal').textContent = pt.mean.toFixed(1) + '%';
-  document.getElementById('curSimVal').textContent = `刚刚现场跑 ${res.trials} 局均值：${res.simMean.toFixed(1)}%`;
-  document.getElementById('zeroPctVal').textContent = res.zeroPct.toFixed(1) + '%';
-
-  const tk = document.getElementById('truncTakeaway');
-  if (n <= 4) {
-    tk.innerHTML = `<strong>为什么掉到 ${pt.mean.toFixed(1)}%？</strong> 截断在 ${n} 次太短，现场有约 <strong>${res.zeroPct.toFixed(0)}%</strong> 的局直接吃了 0%，可连出正面的局封顶只能拿 100%，补不回这一大片 0%。`;
-  } else if (n <= 30) {
-    tk.innerHTML = `<strong>把截断放长到 ${n} 次：</strong> 吃 0% 的极端短局迅速掉到 <strong>${res.zeroPct.toFixed(1)}%</strong>，平均数已经明显往 50% 爬了。`;
-  } else {
-    tk.innerHTML = `<strong>拉长到 ${n} 次以后：</strong> 几乎不再出现整局吃 0% 的情况（<strong>${res.zeroPct.toFixed(1)}%</strong>），统计均值自然稳稳回到真实概率 <strong>50%</strong>。`;
-  }
-}
-
-document.querySelectorAll('.preset-btn').forEach(b => b.addEventListener('click', () => selectN(Number(b.dataset.n))));
-document.getElementById('btnRerun').addEventListener('click', () => selectN(currentN));
-selectN(3);
+nRange.addEventListener('input', () => renderStep(Number(nRange.value)));
+renderStep(0);
 
 // Tab 1 quiz
 const defaultSeq100 = "HHTHTTHTHHHHHHTTHHTTTHTHHTHTTHHHHTTTHTHHTTTTHHTHTHHTHHHTTHTTTHTHTHHTTTHTHHTHTTHHHHTTHHTTTHTHHTHTHTHT".split("");
@@ -343,8 +345,7 @@ document.querySelectorAll('#opts .opt-btn').forEach(btn => {
   });
 });
 document.getElementById('btnRoll').addEventListener('click', () => {
-  const arr = Array.from({ length: 100 }, () => Math.random() < 0.5 ? 'H' : 'T');
-  renderGrid(arr);
+  renderGrid(Array.from({ length: 100 }, () => Math.random() < 0.5 ? 'H' : 'T'));
 });
 </script>
 </body>

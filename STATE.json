@@ -1,17 +1,17 @@
 {
   "course_code": "GPF-301",
-  "course_title": "赌徒心理、脑神经科学、赌场工程与金融市场交叉研讨课",
+  "course_title": "从赌徒心理、脑科学到金融圈（16 讲跨学科研讨课）",
   "skill_engine": "../deep-seminar-skill/SKILL.md",
-  "total_lectures": 14,
+  "total_lectures": 16,
   "current_lecture_id": "L01",
   "status": "initialized_ready_for_L01",
   "learner_baseline_skip_list": [
-    "基础金融名词入门科普",
-    "空泛的戒赌鸡汤与营销号阴谋论"
+    "入门级金融名词解释",
+    "空洞的戒赌鸡汤和阴谋论"
   ],
   "cross_thread_anchors": [
-    "《熔ける》井川意高 106.8 亿日元 VIP 房失控临床标本",
-    "交易消费痛感插件与逆向摩擦护栏构想"
+    "井川意高《熔ける》106.8 亿日元真实失控案例",
+    "交易和消费装回肉痛感的反向防沉迷插件思路"
   ],
   "branch_stack": [],
   "completed_lectures": [],
@@ -23,7 +23,7 @@
   "history": [
     {
       "date": "2026-12-26",
-      "event": "课程仓库初始化并扩充为 14 讲完整学期制（深度补充赌博脑神经科学、演化双曲贴现与社会传染模块），待开启 L01"
+      "event": "扩充为完整 16 讲（补齐基因易感与高压代偿、合法红线与桶店史、资金盘杀猪盘、职业玩家防上头 Tilt），并全文清洗 AI 腔改写为自然大白话"
     }
   ]
 }

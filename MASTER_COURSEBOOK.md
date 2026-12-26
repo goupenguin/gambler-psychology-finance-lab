@@ -40,11 +40,11 @@
 
 <!-- ==================== L01 · 正篇: course/lecture_01_illusion_of_control_and_randomness.md ==================== -->
 
-### 第 1 讲：控制错觉、赌徒谬误与热手效应——为什么连出五次正面想押反面，股票连涨五天却想追高？
+### 第 1 讲：控制错觉、赌徒谬误与热手效应——以及在金融市场怎么分清“真规律”和“纯赌博”
 
-> 完整分讲文件见：[course/lecture_01_illusion_of_control_and_randomness.md](course/lecture_01_illusion_of_control_and_randomness.md) · 配图：[图 1](course/assets/L01_fig1_gambler_vs_hothand.png) · [图 2](course/assets/L01_fig2_miller_sanjurjo_bias.png)
+> 完整分讲文件见：[course/lecture_01_illusion_of_control_and_randomness.md](course/lecture_01_illusion_of_control_and_randomness.md) · 配图：[图 1](course/assets/L01_fig1_gambler_vs_hothand.png) · [图 2](course/assets/L01_fig2_miller_sanjurjo_bias.png) · [图 3](course/assets/L01_fig3_four_rulers.png)
 
 - **核心结论**：抛 100 次公平硬币有 **80.68%** 的概率自然蹦出 6 连同向；把对面归成“机器”触发赌徒谬误（猜反转），归成“活人/主力”触发热手效应（追连涨），亲手挑号或画线触发控制错觉（估价虚高 4.4 倍）。
-- **2018 反转手算**：连抛 3 次硬币的 6 组有效序列里，正面后面接正面的平均比例是 `2.5 / 6 = 41.7%`（而非 50%），证明小样本统计基准天生偏低。
-- **边界提醒**：赌场每次开奖严格独立，但中长期金融市场存在基本面驱动的真实动量与估值回归，关键看你依据的是“路单连涨几天”还是基本面与估值。
+- **彻底讲透 41.7% 为什么不是 50%**：把 6 组有效序列的 8 个跟班倒进同一个大筐数，正好是 `4/8 = 50%`；按 6 个抽屉平权投票时，装了 2 个跟班的好抽屉只占 1 票、三个只装 1 个跟班的 0% 抽屉却占了 3 票，再加上短窗口里“抽走正面当起点”透支了剩余正面名额，硬生生把均值拽低到 `2.5/6 = 41.7%`。
+- **金融市场找真规律的四把尺子**：机制在先图形在后（问清钱从哪来）→ 强行拉长决策周期躲开短线噪音 → 跨牛熊大样本 + 样本外验真 → 兰格逆向“换手体检”破除控制错觉。
 - **留给 L02 的死结**：就算概率算得一清二楚，为什么人一浮亏就敢加倍翻本、一浮盈反倒急着落袋？

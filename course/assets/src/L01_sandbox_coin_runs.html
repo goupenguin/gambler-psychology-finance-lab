@@ -9,87 +9,105 @@
     color: var(--foreground);
     line-height: 1.5;
   }
-  .wrap { display: flex; flex-direction: column; gap: 12px; }
   .panel {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: var(--radius, 12px);
     padding: 16px;
   }
-  .top-row {
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-    margin-bottom: 12px;
+  .tag {
+    display: inline-block; font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-surface, var(--secondary));
+    color: var(--primary); margin-bottom: 8px;
   }
-  .title { font-size: 15px; font-weight: 700; color: var(--foreground); }
-  .sub { font-size: 12px; color: var(--muted-foreground, var(--muted)); margin-top: 2px; }
+  .q-title { font-size: 15.5px; font-weight: 800; color: var(--foreground); margin-bottom: 6px; }
+  .q-desc { font-size: 13px; color: var(--muted-foreground, var(--muted)); margin-bottom: 14px; }
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+  .opt-btn {
+    text-align: left; padding: 11px 14px; border-radius: 10px;
+    background: var(--secondary); border: 1.5px solid var(--border);
+    color: var(--foreground); font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: border-color 0.15s, transform 0.1s;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.picked-wrong { border-color: var(--destructive, #ef4444); background: var(--destructive-surface, rgba(239,68,68,0.12)); }
+  .opt-btn.picked-right { border-color: var(--success, #10b981); background: rgba(16,185,129,0.14); }
+  .reveal-box {
+    display: none; margin-top: 14px; padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+  .reveal-box.show { display: block; }
+  .result-banner {
+    padding: 10px 12px; border-radius: 9px; font-size: 13px; margin-bottom: 12px;
+    background: var(--secondary); border-left: 3.5px solid var(--warning, #f59e0b);
+  }
+  .sim-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sim-title { font-size: 13.5px; font-weight: 700; }
+  .sim-sub { font-size: 11.5px; color: var(--muted-foreground, var(--muted)); }
+  .sim-btn {
+    background: var(--primary); color: var(--primary-foreground, #fff);
+    border: none; border-radius: 7px; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .sim-btn.sec {
+    background: var(--secondary); color: var(--foreground); border: 1px solid var(--border);
+  }
   .controls {
     display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    padding: 10px 12px;
-    background: var(--secondary);
-    border-radius: 8px;
-    margin-bottom: 12px;
-    font-size: 12.5px;
+    padding: 8px 10px; background: var(--secondary); border-radius: 8px;
+    margin-bottom: 10px; font-size: 12px;
   }
-  .ctrl-group { display: flex; align-items: center; gap: 8px; }
-  input[type="range"] { width: 110px; accent-color: var(--primary); cursor: pointer; }
-  button {
-    background: var(--primary); color: var(--primary-foreground, #fff);
-    border: none; border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 600;
-    cursor: pointer;
-  }
-  button.sec {
-    background: var(--card); color: var(--foreground); border: 1px solid var(--border);
-  }
+  .ctrl-group { display: flex; align-items: center; gap: 7px; }
+  input[type="range"] { width: 100px; accent-color: var(--primary); cursor: pointer; }
   .grid {
     display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
-  @media (max-width: 520px) {
-    .grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
-  }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
   .cell {
-    height: 24px; border-radius: 5px; display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 700; font-family: var(--font-mono, monospace);
-    border: 1px solid transparent;
+    height: 22px; border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    font-size: 10.5px; font-weight: 700;
   }
   .cell.H { background: var(--destructive, #ef4444); color: #fff; opacity: 0.86; }
   .cell.T { background: var(--success, #10b981); color: #fff; opacity: 0.78; }
-  .cell.streak {
-    opacity: 1;
-    box-shadow: 0 0 0 2px var(--warning, #f59e0b);
-    transform: scale(1.03);
-  }
-  .stats {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-  }
-  @media (max-width: 520px) {
-    .stats { grid-template-columns: 1fr; }
-  }
+  .cell.streak { opacity: 1; box-shadow: 0 0 0 2px var(--warning, #f59e0b); }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
   .stat {
-    background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px;
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
   }
-  .stat-label { font-size: 11.5px; color: var(--muted-foreground, var(--muted)); }
-  .stat-val { font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--foreground); }
-  .stat-hint { font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 2px; }
-  .verdict {
-    margin-top: 10px; font-size: 12.5px; padding: 8px 12px; border-radius: 8px;
-    background: var(--accent-surface, var(--secondary));
-    border-left: 3px solid var(--warning, #f59e0b);
-    color: var(--foreground);
-  }
+  .stat-label { font-size: 11px; color: var(--muted-foreground, var(--muted)); }
+  .stat-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="panel">
-    <div class="top-row">
+<div class="panel">
+  <div class="tag">🧪 课前 10 秒盲猜（先选，再翻牌揭秘）</div>
+  <div class="q-title">拿一枚完全公平的硬币连续抛 100 次，至少出现一次“连续 6 次正面”或“连续 6 次反面”的概率大概有多大？</div>
+  <div class="q-desc">别拿笔算，直接凭你平时看路单、看 K 线的第一感觉点一个选项——点完才公布精确答案，并解锁下面的模拟器。</div>
+
+  <div class="opts" id="opts">
+    <button class="opt-btn" data-opt="A">A. 不到 10%（连出 6 次太少见了，八成有猫腻）</button>
+    <button class="opt-btn" data-opt="B">B. 30% 左右（偶尔能撞见一回）</button>
+    <button class="opt-btn" data-opt="C">C. 50% 左右（一半一半吧）</button>
+    <button class="opt-btn" data-opt="D">D. 超过 80%（其实几乎每次都会蹦出来）</button>
+  </div>
+
+  <div class="reveal-box" id="revealBox">
+    <div class="result-banner" id="resultBanner"></div>
+
+    <div class="sim-head">
       <div>
-        <div class="title">🎲 100 次纯随机抛硬币模拟器（亲眼看看“假趋势”有多常见）</div>
-        <div class="sub">黄框标出最长连庄串；红色 = 涨/正面（H），绿色 = 跌/反面（T）</div>
+        <div class="sim-title">🎲 亲手试一试：100% 纯随机抛硬币长什么样</div>
+        <div class="sim-sub">黄框标出最长连庄串；红色 = 涨/正面，绿色 = 跌/反面</div>
       </div>
-      <div style="display:flex;gap:8px;">
-        <button id="btnRoll">再抛一组</button>
-        <button id="btnSeed" class="sec">看典型 6 连庄</button>
+      <div style="display:flex;gap:6px;">
+        <button class="sim-btn" id="btnRoll">再抛一组</button>
+        <button class="sim-btn sec" id="btnReset">重新猜一次</button>
       </div>
     </div>
 
@@ -99,36 +117,34 @@
         <input id="nSlider" type="range" min="40" max="160" step="20" value="100">
       </div>
       <div class="ctrl-group">
-        <label for="biasSlider">真实连庄惯性：<strong id="biasVal">0%（纯随机）</strong></label>
+        <label for="biasSlider">人为加一点“真惯性”：<strong id="biasVal">0%（纯随机）</strong></label>
         <input id="biasSlider" type="range" min="0" max="20" step="5" value="0">
       </div>
     </div>
 
-    <div id="grid" class="grid"></div>
+    <div class="grid" id="grid"></div>
 
     <div class="stats">
       <div class="stat">
         <div class="stat-label">本组最长连续同向</div>
         <div class="stat-val" id="maxRunVal">-</div>
-        <div class="stat-hint">100 次纯随机有 80.7% 概率 ≥ 6 连</div>
       </div>
       <div class="stat">
         <div class="stat-label">≥ 4 连同向出现次数</div>
         <div class="stat-val" id="run4Val">-</div>
-        <div class="stat-hint">人眼最容易误以为“趋势来了”的片段</div>
       </div>
       <div class="stat">
-        <div class="stat-label">连出 3 次后下一次仍同向</div>
+        <div class="stat-label">连出 3 次后继续同向</div>
         <div class="stat-val" id="after3Val">-</div>
-        <div class="stat-hint" id="after3Hint">纯随机理论值为 50%（小样本常偏低）</div>
       </div>
     </div>
-
-    <div id="verdict" class="verdict"></div>
   </div>
 </div>
 
 <script>
+const optsEl = document.getElementById('opts');
+const revealBox = document.getElementById('revealBox');
+const resultBanner = document.getElementById('resultBanner');
 const gridEl = document.getElementById('grid');
 const nSlider = document.getElementById('nSlider');
 const biasSlider = document.getElementById('biasSlider');
@@ -137,45 +153,33 @@ const biasVal = document.getElementById('biasVal');
 const maxRunVal = document.getElementById('maxRunVal');
 const run4Val = document.getElementById('run4Val');
 const after3Val = document.getElementById('after3Val');
-const after3Hint = document.getElementById('after3Hint');
-const verdictEl = document.getElementById('verdict');
 
-// Deterministic nice default sequence (fair coin, contains a 6-streak)
 const defaultSeq100 = "HHTHTTHTHHHHHHTTHHTTTHTHHTHTTHHHHTTTHTHHTTTTHHTHTHHTHHHTTHTTTHTHTHHTTTHTHHTHTTHHHHTTHHTTTHTHHTHTHTHT".split("");
 
 function generate(n, inertiaPct) {
   const arr = [];
   const pStay = 0.5 + inertiaPct / 100;
   for (let i = 0; i < n; i++) {
-    if (i === 0) {
-      arr.push(Math.random() < 0.5 ? 'H' : 'T');
-    } else {
+    if (i === 0) arr.push(Math.random() < 0.5 ? 'H' : 'T');
+    else {
       const prev = arr[i - 1];
-      const stay = Math.random() < pStay;
-      arr.push(stay ? prev : (prev === 'H' ? 'T' : 'H'));
+      arr.push(Math.random() < pStay ? prev : (prev === 'H' ? 'T' : 'H'));
     }
   }
   return arr;
 }
 
-function render(seq) {
+function renderGrid(seq) {
   const n = seq.length;
-  // Find longest streak and all streaks >= 4
-  let maxLen = 1, maxStart = 0;
-  let curLen = 1, curStart = 0;
-  let count4 = 0;
+  let maxLen = 1, maxStart = 0, curLen = 1, curStart = 0, count4 = 0;
   for (let i = 1; i <= n; i++) {
-    if (i < n && seq[i] === seq[i - 1]) {
-      curLen++;
-    } else {
+    if (i < n && seq[i] === seq[i - 1]) curLen++;
+    else {
       if (curLen >= 4) count4++;
       if (curLen > maxLen) { maxLen = curLen; maxStart = curStart; }
-      curLen = 1;
-      curStart = i;
+      curLen = 1; curStart = i;
     }
   }
-
-  // Empirical proportion after 3 identical outcomes
   let after3Total = 0, after3Same = 0;
   for (let i = 3; i < n; i++) {
     if (seq[i - 1] === seq[i - 2] && seq[i - 2] === seq[i - 3]) {
@@ -183,55 +187,51 @@ function render(seq) {
       if (seq[i] === seq[i - 1]) after3Same++;
     }
   }
-
   gridEl.innerHTML = '';
   seq.forEach((v, idx) => {
     const d = document.createElement('div');
-    const inMax = idx >= maxStart && idx < maxStart + maxLen;
-    d.className = 'cell ' + v + (inMax ? ' streak' : '');
+    d.className = 'cell ' + v + (idx >= maxStart && idx < maxStart + maxLen ? ' streak' : '');
     d.textContent = v === 'H' ? '涨' : '跌';
     gridEl.appendChild(d);
   });
-
-  const sideText = seq[maxStart] === 'H' ? '连涨/正面' : '连跌/反面';
   maxRunVal.textContent = maxLen + ' 连' + (seq[maxStart] === 'H' ? '涨' : '跌');
   run4Val.textContent = count4 + ' 次';
-  if (after3Total > 0) {
-    after3Val.textContent = Math.round((after3Same / after3Total) * 100) + '%';
-    after3Hint.textContent = `本组出现 ${after3Total} 次三连，其中 ${after3Same} 次继续同向`;
-  } else {
-    after3Val.textContent = '无样本';
-    after3Hint.textContent = '本组未出现连续 3 次同向';
-  }
-
-  const bias = Number(biasSlider.value);
-  if (bias === 0) {
-    verdictEl.textContent = `这组是 100% 公平随机生成，却自然蹦出了「${maxLen} ${sideText}」和 ${count4} 次四连以上片段——在赌场路单和 K 线图里，人脑几乎一定会把黄框当成“规律”或“该反转了”。`;
-  } else {
-    verdictEl.textContent = `当前人为加了 +${bias}% 真实惯性（相当于真的有轻微“手感”），最长连庄到了 ${maxLen} 连——但你会发现，单看 100 次结果，肉眼其实很难把它跟纯随机分清。`;
-  }
+  after3Val.textContent = after3Total > 0 ? `${Math.round((after3Same / after3Total) * 100)}% (${after3Same}/${after3Total})` : '无样本';
 }
 
-function update(useDefault = false) {
+optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pick = btn.dataset.opt;
+    optsEl.querySelectorAll('.opt-btn').forEach(b => {
+      b.classList.remove('picked-wrong', 'picked-right');
+      if (b.dataset.opt === 'D') b.classList.add('picked-right');
+    });
+    if (pick === 'D') {
+      resultBanner.innerHTML = '🎯 <strong>你直觉很准！正确答案就是 D：精确概率高达 80.68%</strong>（5 连概率更是 97.17%，7 连也有 54.23%）。点点下面“再抛一组”，看看纯随机到底多爱扎堆。';
+    } else {
+      btn.classList.add('picked-wrong');
+      resultBanner.innerHTML = `💡 <strong>绝大多数人都会选 ${pick}，但精确答案是 D：高达 80.68%！</strong>（5 连概率 97.17%，7 连 54.23%）。你刚刚亲身体验了人脑对“随机扎堆”有多低估——点下面“再抛一组”亲眼看看。`;
+    }
+    revealBox.classList.add('show');
+    renderGrid(defaultSeq100);
+  });
+});
+
+function updateSim() {
   const n = Number(nSlider.value);
   const bias = Number(biasSlider.value);
   nVal.textContent = n;
   biasVal.textContent = bias === 0 ? '0%（纯随机）' : `+${bias}% 惯性`;
-  if (useDefault && n === 100 && bias === 0) {
-    render(defaultSeq100);
-  } else {
-    render(generate(n, bias));
-  }
+  renderGrid(generate(n, bias));
 }
 
-document.getElementById('btnRoll').addEventListener('click', () => update(false));
-document.getElementById('btnSeed').addEventListener('click', () => {
-  nSlider.value = 100; biasSlider.value = 0; update(true);
+document.getElementById('btnRoll').addEventListener('click', updateSim);
+document.getElementById('btnReset').addEventListener('click', () => {
+  revealBox.classList.remove('show');
+  optsEl.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('picked-wrong', 'picked-right'));
 });
-nSlider.addEventListener('input', () => update(false));
-biasSlider.addEventListener('input', () => update(false));
-
-update(true);
+nSlider.addEventListener('input', updateSim);
+biasSlider.addEventListener('input', updateSim);
 </script>
 </body>
 </html>

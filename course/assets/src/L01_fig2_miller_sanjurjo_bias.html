@@ -48,13 +48,13 @@
   }
   .chip.H { background: #ef4444; color: #fff; }
   .chip.T { background: #10b981; color: #fff; }
-  .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
-  .drawer {
+  .group-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+  .group {
     background: rgba(15,23,42,0.8); border: 1px solid #334155; border-radius: 7px;
     padding: 6px 7px; text-align: center;
   }
-  .drawer-top { font-size: 10.5px; color: #94a3b8; margin-bottom: 3px; }
-  .drawer-val { font-size: 12px; font-weight: 800; }
+  .group-top { font-size: 10.5px; color: #94a3b8; margin-bottom: 3px; }
+  .group-val { font-size: 12px; font-weight: 800; }
   .v-hi { color: #6ee7b7; }
   .v-mid { color: #fcd34d; }
   .v-lo { color: #fca5a5; }
@@ -71,18 +71,18 @@
 <div class="card">
   <div class="header">
     <div>
-      <div class="title">为什么明明是公平硬币，“正面后面接正面”算出来却是 41.7% 而不是 50%？</div>
-      <div class="subtitle">一眼看懂 2018 年 Econometrica 翻转 30 年定论的两个底层原因（以连抛 3 次硬币为例）</div>
+      <div class="title">为什么公平硬币的“正面后接正面”，按组平均只有 41.7% 而不是 50%？</div>
+      <div class="subtitle">Miller & Sanjurjo (2018, Econometrica) · 连抛 3 次硬币（剔除无后续的 反反正、反反反，剩 6 组）</div>
     </div>
     <div class="badge">GPF-301 · 第 1 讲图 2</div>
   </div>
 
   <div class="two-way">
     <div class="box good">
-      <div class="box-tag">算对的做法 · 把所有“跟班”倒进同一个大筐</div>
-      <div class="box-h">合起来数：4 个正 ÷ 8 个总数 = 50%</div>
+      <div class="box-tag">按总次数合并算</div>
+      <div class="box-h">4 次正面 ÷ 8 次总计 = 50%</div>
       <div class="box-body">
-        6 组有效序列里，紧跟在“正”后面的投掷一共只有 8 次：
+        把 6 组里所有“正面后面那一次”合到一块数，一共 8 次：
         <div class="chips">
           <span class="chip H">正正正→正</span>
           <span class="chip H">正正正→正</span>
@@ -93,39 +93,39 @@
           <span class="chip H">反正正→正</span>
           <span class="chip T">反正反→反</span>
         </div>
-        合起来数，正好 <strong>4 个正、4 个反</strong>，不多不少 <strong>50%</strong>！硬币完全没坏。
+        正好 <strong>4 正 4 反</strong>，合并算不多不少就是 <strong>50%</strong>，硬币完全没问题。
       </div>
     </div>
 
     <div class="box trap">
-      <div class="box-tag">学界踩的坑 · 先按每一局算比例，再把 6 局平均</div>
-      <div class="box-h">按 6 个抽屉平权投票：(2.5 ÷ 6) = 41.7%</div>
+      <div class="box-tag">先每组算比例，再除以 6 求平均</div>
+      <div class="box-h">(1 + 0.5 + 1 + 0 + 0 + 0) ÷ 6 = 41.7%</div>
       <div class="box-body">
-        把上面 8 个跟班拆回 6 局各自算一票：
-        <div class="drawer-grid">
-          <div class="drawer"><div class="drawer-top">正正正 (2个)</div><div class="drawer-val v-hi">100%</div></div>
-          <div class="drawer"><div class="drawer-top">正正反 (2个)</div><div class="drawer-val v-mid">50%</div></div>
-          <div class="drawer"><div class="drawer-top">反正正 (1个)</div><div class="drawer-val v-hi">100%</div></div>
-          <div class="drawer"><div class="drawer-top">正反正 (1个)</div><div class="drawer-val v-lo">0%</div></div>
-          <div class="drawer"><div class="drawer-top">正反反 (1个)</div><div class="drawer-val v-lo">0%</div></div>
-          <div class="drawer"><div class="drawer-top">反正反 (1个)</div><div class="drawer-val v-lo">0%</div></div>
+        改成每组各算一个比例，再把 6 组等权平均：
+        <div class="group-grid">
+          <div class="group"><div class="group-top">正正正 (含2次)</div><div class="group-val v-hi">100%</div></div>
+          <div class="group"><div class="group-top">正正反 (含2次)</div><div class="group-val v-mid">50%</div></div>
+          <div class="group"><div class="group-top">反正正 (含1次)</div><div class="group-val v-hi">100%</div></div>
+          <div class="group"><div class="group-top">正反正 (含1次)</div><div class="group-val v-lo">0%</div></div>
+          <div class="group"><div class="group-top">正反反 (含1次)</div><div class="group-val v-lo">0%</div></div>
+          <div class="group"><div class="group-top">反正反 (含1次)</div><div class="group-val v-lo">0%</div></div>
         </div>
-        正正正和正正反各装了 <strong>2 个跟班却只占 1 票</strong>；三个 0% 抽屉各只装 <strong>1 个跟班却占了 3 票</strong>，硬生生把均分拽低到 41.7%！
+        含 <strong>2 次</strong>的前两组每组只占 1 份，只含 <strong>1 次且全为 0%</strong> 的后三组却占了 3 份，平均数就被拽低到 41.7%。
       </div>
     </div>
   </div>
 
   <div class="explain-row">
     <div>
-      <div class="ex-title">🃏 另一个一秒听懂的比方：“摸牌透支名额”</div>
+      <div class="ex-title">🏫 就像大班小班算平均分</div>
       <div class="ex-p">
-        想象桌上盖着 <strong>2 张红桃、2 张黑桃</strong>。你先翻出一张红桃当“连胜起点”，那牌堆里剩下的就是 <strong>1 张红桃、2 张黑桃</strong>——下一张摸出红桃的概率瞬间从 50% 掉到了 <strong>33.3%</strong>！在短短几局的有限窗口里，“挑出一个正面当起点”本身，就把这小段里的正面名额提前透支掉了。
+        两个 20 人的大班考 90 分，三个 5 人的小班考 0 分。把学生合起来算，均分不低；可要是先算每个班均分再除以 5，三个小班就能把总均分拉下去一大截。这里正是把“含 2 次的组”和“含 1 次的组”当成同等权重算了。
       </div>
     </div>
     <div>
-      <div class="ex-title">🏀 为什么这一下推翻了 30 年前的结论？</div>
+      <div class="ex-title">🃏 换个角度：短序列里的“摸牌消耗”</div>
       <div class="ex-p">
-        以前统计球员有没有热手，就是<strong>每人/每场单独算一个“连中后再中比例”，再拿去跟 50% 比</strong>。既然纯随机的公平硬币这么算出来只有 <strong>41.7%</strong>（不是 50%），那么球员连中后还能维持 50% 命中率，其实是<strong>跑赢了纯随机基准 8 个百分点</strong>——真正的手感并没有被证伪！
+        桌上盖着 <strong>2 张红桃、2 张黑桃</strong>。你先挑出一张红桃当“起点”，剩下的牌里就只有 <strong>1 红 2 黑</strong>，下一张摸出红桃的概率掉到 <strong>1/3（33.3%）</strong>。有限几局里，选出一个正面当起点，本身就占掉了这小段里的正面名额。
       </div>
     </div>
   </div>

@@ -4,7 +4,7 @@
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
   "current_lecture_id": "L01",
-  "status": "initialized_ready_for_L01",
+  "status": "L01_delivered_awaiting_discussion",
   "learner_baseline_skip_list": [
     "入门级金融名词解释",
     "空洞的戒赌鸡汤和阴谋论"
@@ -15,15 +15,38 @@
   ],
   "branch_stack": [],
   "completed_lectures": [],
-  "review_queue": [],
-  "pending_questions": [],
+  "review_queue": [
+    {
+      "lecture": "L01",
+      "concept": "赌徒谬误 vs 热手效应的归类分水岭（无生命机器 vs 活人/状态）",
+      "added_at": "2026-12-26"
+    },
+    {
+      "lecture": "L01",
+      "concept": "控制错觉（Langer 1975：$8.67 vs $1.96）",
+      "added_at": "2026-12-26"
+    },
+    {
+      "lecture": "L01",
+      "concept": "小样本条件偏差（Miller & Sanjurjo 2018：N=3 为 41.7%）",
+      "added_at": "2026-12-26"
+    }
+  ],
+  "pending_questions": [
+    "L01-Q1：连跌 6 天补仓 vs 连涨 6 天追高机制辨析与成立条件",
+    "L01-Q2：个人亲手挑选引发控制错觉的真实复盘"
+  ],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
   "updated_at": "2026-12-26",
   "history": [
     {
       "date": "2026-12-26",
-      "event": "扩充为完整 16 讲（补齐基因易感与高压代偿、合法红线与桶店史、资金盘杀猪盘、职业玩家防上头 Tilt），并全文清洗 AI 腔改写为自然大白话"
+      "event": "扩充为完整 16 讲并全文改写为自然大白话"
+    },
+    {
+      "date": "2026-12-26",
+      "event": "正式讲授 L01（控制错觉、赌徒谬误与热手效应），产出互动硬币沙盒与 2 张 2x 静图，待思考题复盘"
     }
   ]
 }

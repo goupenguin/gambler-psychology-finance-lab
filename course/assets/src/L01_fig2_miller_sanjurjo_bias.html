@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    zoom: 2;
+    background: #0b1220;
+    font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #f1f5f9;
+    width: 100%;
+    padding: 12px;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .title { font-size: 16px; font-weight: 800; color: #f8fafc; }
+  .subtitle { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; color: #fcd34d;
+    background: rgba(245,158,11,0.16); border: 1px solid rgba(245,158,11,0.35);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 14px; }
+  th {
+    text-align: left; padding: 8px 10px; background: #1e293b; color: #cbd5e1;
+    border-bottom: 1px solid #334155; font-weight: 700;
+  }
+  td { padding: 7px 10px; border-bottom: 1px solid #1e293b; color: #e2e8f0; }
+  tr.discard td { color: #64748b; background: rgba(15,23,42,0.5); }
+  .seq { display: inline-flex; gap: 4px; }
+  .c {
+    width: 22px; height: 22px; border-radius: 5px; display: inline-flex;
+    align-items: center; justify-content: center; font-weight: 700; font-size: 11px;
+  }
+  .c.H { background: #ef4444; color: #fff; }
+  .c.T { background: #3b82f6; color: #fff; }
+  .c.after { box-shadow: 0 0 0 2px #f59e0b; }
+  .pill {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11.5px;
+  }
+  .p100 { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .p50 { background: rgba(245,158,11,0.2); color: #fcd34d; }
+  .p0 { background: rgba(239,68,68,0.2); color: #fca5a5; }
+  .pna { background: rgba(100,116,139,0.2); color: #94a3b8; }
+  .summary {
+    display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px;
+    background: rgba(30,41,59,0.75); border: 1px solid #334155; border-radius: 10px; padding: 12px 14px;
+  }
+  .sum-left { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+  .sum-left strong { color: #f8fafc; }
+  .sum-right {
+    background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.35);
+    border-radius: 8px; padding: 10px 12px; text-align: center;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .big-num { font-size: 24px; font-weight: 800; color: #fcd34d; line-height: 1.2; }
+  .big-sub { font-size: 11px; color: #fde68a; margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="title">连抛 3 次公平硬币，为什么“正面后面接正面”平均只有 41.7%？</div>
+      <div class="subtitle">Miller & Sanjurjo (2018, Econometrica) 惊天反转：小样本条件统计天生往低偏</div>
+    </div>
+    <div class="badge">GPF-301 · 第 1 讲图 2</div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">8 种等概率结果</th>
+        <th style="width:44%;">黄框标出“落在正面（正）紧后面”的投掷</th>
+        <th style="width:20%;">本轮统计比例</th>
+        <th style="width:18%;">是否计入平均</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>① 正-正-正</strong></td>
+        <td><span class="seq"><span class="c H">正</span><span class="c H after">正</span><span class="c H after">正</span></span> （2 次跟在正后面，2 次是正）</td>
+        <td><span class="pill p100">2/2 = 100%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr>
+        <td><strong>② 正-正-反</strong></td>
+        <td><span class="seq"><span class="c H">正</span><span class="c H after">正</span><span class="c T after">反</span></span> （2 次跟在正后面，1 次是正）</td>
+        <td><span class="pill p50">1/2 = 50%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr>
+        <td><strong>③ 正-反-正</strong></td>
+        <td><span class="seq"><span class="c H">正</span><span class="c T after">反</span><span class="c H">正</span></span> （第 1 个正后面是反）</td>
+        <td><span class="pill p0">0/1 = 0%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr>
+        <td><strong>④ 正-反-反</strong></td>
+        <td><span class="seq"><span class="c H">正</span><span class="c T after">反</span><span class="c T">反</span></span> （第 1 个正后面是反）</td>
+        <td><span class="pill p0">0/1 = 0%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr>
+        <td><strong>⑤ 反-正-正</strong></td>
+        <td><span class="seq"><span class="c T">反</span><span class="c H">正</span><span class="c H after">正</span></span> （第 2 个正后面是正）</td>
+        <td><span class="pill p100">1/1 = 100%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr>
+        <td><strong>⑥ 反-正-反</strong></td>
+        <td><span class="seq"><span class="c T">反</span><span class="c H">正</span><span class="c T after">反</span></span> （第 2 个正后面是反）</td>
+        <td><span class="pill p0">0/1 = 0%</span></td>
+        <td>计入</td>
+      </tr>
+      <tr class="discard">
+        <td>⑦ 反-反-正</td>
+        <td><span class="seq"><span class="c T">反</span><span class="c T">反</span><span class="c H">正</span></span> （正落在最后，后面没投了）</td>
+        <td><span class="pill pna">无数据</span></td>
+        <td>剔除</td>
+      </tr>
+      <tr class="discard">
+        <td>⑧ 反-反-反</td>
+        <td><span class="seq"><span class="c T">反</span><span class="c T">反</span><span class="c T">反</span></span> （全程没有正）</td>
+        <td><span class="pill pna">无数据</span></td>
+        <td>剔除</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary">
+    <div class="sum-left">
+      <strong>30 年学界踩的坑在哪？</strong> 6 组有效结果的比例相加是 <strong>1 + 0.5 + 0 + 0 + 1 + 0 = 2.5</strong>，除以 6 等于 <strong>5/12 ≈ 41.7%</strong>，远低于 50%！<br>
+      所以 1985 年测出篮球员连中后命中率“差不多等于平时”，其实是<strong>跑赢了 41.7% 的纯随机基准</strong>——真正的手感并没有完全被证伪。
+    </div>
+    <div class="sum-right">
+      <div class="big-num">41.7% ≠ 50%</div>
+      <div class="big-sub">N=3 精确均值为 5/12<br/>（N=4 时为 17/42 ≈ 40.5%）</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

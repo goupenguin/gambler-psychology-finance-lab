@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif);
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--secondary); color: var(--muted-foreground, var(--muted));
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary);
+  }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Tab 1: Two-stage blind quiz */
+  .q-block {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 10px;
+  }
+  .q-tag { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .q-text { font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .opts { grid-template-columns: 1fr; } }
+  .opt-btn {
+    text-align: left; padding: 9px 11px; border-radius: 8px;
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--foreground); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--accent-surface, rgba(59,130,246,0.14)); }
+  .reveal {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 9px;
+    background: var(--secondary); border-left: 3.5px solid var(--warning, #f59e0b);
+    font-size: 12.5px; line-height: 1.6;
+  }
+  .reveal.show { display: block; }
+
+  /* Tab 2: Prospect S-Curve continuous slider */
+  .slider-card {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 14px; margin-bottom: 10px;
+  }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 7px; }
+  .slider-label { font-size: 12.5px; font-weight: 700; }
+  .slider-big { font-size: 17px; font-weight: 800; }
+  .slider-input { width: 100%; height: 8px; accent-color: var(--primary); cursor: pointer; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 3px; }
+  .chart-wrap {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 8px 10px; margin-bottom: 10px;
+  }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: var(--secondary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+  .stat-label { font-size: 11px; color: var(--muted-foreground, var(--muted)); }
+  .stat-val { font-size: 15.5px; font-weight: 800; margin-top: 2px; }
+  .stat-hint { font-size: 10.5px; color: var(--muted-foreground, var(--muted)); margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="t1">🧪 课前 10 秒盲选：这两题凭直觉怎么选？</button>
+    <button class="tab-btn" data-tab="t2">🎚️ 拖滑块体验：亏 1 万到底比赚 1 万痛多少</button>
+  </div>
+
+  <!-- TAB 1: Spoiler-free Mirror Choices -->
+  <div class="pane active" id="t1">
+    <div class="q-block">
+      <div class="q-tag">第 1 题（盈利局）</div>
+      <div class="q-text">下面两个选项，只能选一个，你选哪个？</div>
+      <div class="opts">
+        <button class="opt-btn" data-q="1" data-v="A">A. 80% 概率拿 4000 元，20% 拿 0 元</button>
+        <button class="opt-btn" data-q="1" data-v="B">B. 100% 稳拿 3000 元</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-tag">第 2 题（亏损局）</div>
+      <div class="q-text">把正号全变成负号，下面两个你必须选一个，你选哪个？</div>
+      <div class="opts">
+        <button class="opt-btn" data-q="2" data-v="A">A'. 80% 概率亏 4000 元，20% 一分不亏</button>
+        <button class="opt-btn" data-q="2" data-v="B">B'. 100% 稳亏 3000 元</button>
+      </div>
+    </div>
+
+    <div class="reveal" id="quizReveal"></div>
+  </div>
+
+  <!-- TAB 2: Continuous Slider on Prospect Theory S-Curve -->
+  <div class="pane" id="t2">
+    <div class="slider-card">
+      <div class="slider-top">
+        <div class="slider-label">左右拖动滑块，改变你 10 万元账户的账面盈亏</div>
+        <div class="slider-big" id="pnlDisp">-2.0 万元（亏 20%）</div>
+      </div>
+      <input id="pnlRange" class="slider-input" type="range" min="-5" max="5" step="0.2" value="-2">
+      <div class="ticks">
+        <span>亏 5 万</span><span>亏 2.5 万</span><span>0（成本线）</span><span>赚 2.5 万</span><span>赚 5 万</span>
+      </div>
+    </div>
+
+    <div class="chart-wrap">
+      <svg id="sSvg" viewBox="0 0 660 176" width="100%" height="176" style="display:block;">
+        <!-- axes -->
+        <line x1="40" y1="74" x2="630" y2="74" stroke="var(--border,#475569)" stroke-width="1.2"/>
+        <line x1="335" y1="14" x2="335" y2="162" stroke="var(--border,#475569)" stroke-width="1.2"/>
+        <text x="626" y="68" text-anchor="end" font-size="11" fill="var(--muted-foreground,#94a3b8)">盈利 →</text>
+        <text x="44" y="68" text-anchor="start" font-size="11" fill="var(--muted-foreground,#94a3b8)">← 亏损</text>
+        <text x="342" y="24" font-size="11" fill="var(--success,#10b981)" font-weight="700">爽感（+）</text>
+        <text x="342" y="156" font-size="11" fill="var(--destructive,#ef4444)" font-weight="700">痛感（-）</text>
+        <!-- Gain curve & Loss curve -->
+        <polyline id="gainPath" fill="none" stroke="var(--success,#10b981)" stroke-width="2.6"/>
+        <polyline id="lossPath" fill="none" stroke="var(--destructive,#ef4444)" stroke-width="2.6"/>
+        <g id="dotLayer"></g>
+      </svg>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">当前主观感受分</div>
+        <div class="stat-val" id="valScore">-</div>
+        <div class="stat-hint">按1992累积前景理论 α=0.88, λ=2.25</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">再多赚/多亏 1 万的敏感度</div>
+        <div class="stat-val" id="margVal">-</div>
+        <div class="stat-hint" id="margHint">离成本线越远越麻木</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">此时最容易冒出的念头</div>
+        <div class="stat-val" id="moodVal" style="font-size:13.5px;">-</div>
+        <div class="stat-hint" id="moodHint">-</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Tab 1: Quiz
+const picks = { 1: null, 2: null };
+document.querySelectorAll('#t1 .opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.dataset.q, v = btn.dataset.v;
+    picks[q] = v;
+    document.querySelectorAll(`#t1 .opt-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (picks[1] && picks[2]) {
+      const box = document.getElementById('quizReveal');
+      const classic = (picks[1] === 'B' && picks[2] === 'A');
+      box.innerHTML = (classic
+        ? '🎯 <strong>你刚刚完美复刻了卡尼曼 1979 年拿诺奖的实验结果：</strong> '
+        : `💡 <strong>你的选择是第 1 题选 ${picks[1]}、第 2 题选 ${picks[2]}。</strong> `)
+        + '1979 年 95 位受试者的真实比例是：盈利局 <strong>80% 选稳拿 3000</strong>（怕利润飞了），亏损局 <strong>92% 选赌一把</strong>（死活不肯认亏 3000）。可以点上方第二个标签页，拖动滑块看看曲线为什么在原点突然变陡。';
+      box.classList.add('show');
+    }
+  });
+});
+
+// Tab 2: Prospect Value Function v(x) = x^0.88 (x>=0), -2.25 * (-x)^0.88 (x<0)
+function v(x) {
+  return x >= 0 ? Math.pow(x, 0.88) : -2.25 * Math.pow(-x, 0.88);
+}
+function xToSvg(x) { return 335 + (x / 5) * 280; }
+function vToSvg(val) {
+  // v(5)=4.12 -> y=20; v(-5)=-9.28 -> y=162; v(0)=0 -> y=74
+  return val >= 0 ? 74 - (val / 4.2) * 54 : 74 + (-val / 9.5) * 86;
+}
+
+const gPts = [], lPts = [];
+for (let x = 0; x <= 5.01; x += 0.1) gPts.push(`${xToSvg(x).toFixed(1)},${vToSvg(v(x)).toFixed(1)}`);
+for (let x = -5; x <= 0.01; x += 0.1) lPts.push(`${xToSvg(x).toFixed(1)},${vToSvg(v(x)).toFixed(1)}`);
+document.getElementById('gainPath').setAttribute('points', gPts.join(' '));
+document.getElementById('lossPath').setAttribute('points', lPts.join(' '));
+
+const pnlRange = document.getElementById('pnlRange');
+function renderPnl(x) {
+  const disp = document.getElementById('pnlDisp');
+  if (Math.abs(x) < 0.05) {
+    disp.textContent = '0.0 万元（刚好回本）';
+    disp.style.color = 'var(--foreground)';
+  } else if (x > 0) {
+    disp.textContent = `+${x.toFixed(1)} 万元（赚 ${(x * 10).toFixed(0)}%）`;
+    disp.style.color = 'var(--success, #10b981)';
+  } else {
+    disp.textContent = `${x.toFixed(1)} 万元（亏 ${(-x * 10).toFixed(0)}%）`;
+    disp.style.color = 'var(--destructive, #ef4444)';
+  }
+
+  const val = v(x);
+  // marginal change for next 1 unit away from zero
+  const marg = x >= 0 ? (v(x + 1) - v(x)) : (v(x) - v(x - 1));
+  const baseGain = v(1); // 1.0
+  const rel = (marg / baseGain).toFixed(2);
+
+  document.getElementById('valScore').textContent = (val >= 0 ? '+' : '') + (val * 10).toFixed(0) + ' 分';
+  document.getElementById('margVal').textContent = x >= 0 ? `+${(marg * 10).toFixed(1)} 分/万` : `-${(marg * 10).toFixed(1)} 分/万`;
+  document.getElementById('margHint').textContent = `相当于首 1 万盈利爽感的 ${rel} 倍`;
+
+  const moodVal = document.getElementById('moodVal');
+  const moodHint = document.getElementById('moodHint');
+  if (Math.abs(x) < 0.05) {
+    moodVal.textContent = '盯着成本线不放';
+    moodHint.textContent = '按1992参数：亏1万的痛 ≈ 赚2.51万的爽';
+  } else if (x > 0 && x <= 2.2) {
+    moodVal.textContent = '落袋为安，怕利润飞了';
+    moodHint.textContent = '曲线变平，再多赚一点没那么香';
+  } else if (x > 2.2) {
+    moodVal.textContent = '易触发“赌场钱效应”';
+    moodHint.textContent = '容易把浮盈当白捡的钱，胆子突然变大';
+  } else if (x < 0 && x >= -2.0) {
+    moodVal.textContent = '死活不肯割肉认亏';
+    moodHint.textContent = '原点附近痛感最陡，卖出像亲手盖章';
+  } else {
+    moodVal.textContent = '亏麻了，想加仓博翻本';
+    moodHint.textContent = '再多亏一点感受差不多，反而敢冒大险';
+  }
+
+  const cx = xToSvg(x), cy = vToSvg(val);
+  const col = x >= 0 ? 'var(--success,#10b981)' : 'var(--destructive,#ef4444)';
+  document.getElementById('dotLayer').innerHTML = `
+    <line x1="${cx}" y1="74" x2="${cx}" y2="${cy}" stroke="${col}" stroke-width="1.4" stroke-dasharray="3,3"/>
+    <circle cx="${cx}" cy="${cy}" r="7" fill="${col}" stroke="var(--card,#0f172a)" stroke-width="2"/>
+  `;
+}
+
+pnlRange.addEventListener('input', () => renderPnl(Number(pnlRange.value)));
+renderPnl(-2);
+</script>
+</body>
+</html>

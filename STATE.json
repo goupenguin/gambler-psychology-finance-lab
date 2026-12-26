@@ -3,8 +3,13 @@
   "course_title": "从赌徒心理、脑科学到金融圈（16 讲跨学科研讨课）",
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
-  "current_lecture_id": "L01",
-  "status": "L01_delivered_awaiting_discussion",
+  "current_lecture_id": "L02",
+  "status": "L02_delivered_after_cross_model_review",
+  "cross_model_faculty": {
+    "author_and_visuals": "antigravity/gemini-4-neon",
+    "blind_reviewer_logic": "codex/gpt-6.3-astra",
+    "blind_reviewer_humanizer": "antigravity/claude-opus-5-5"
+  },
   "learner_baseline_skip_list": [
     "入门级金融名词解释",
     "空洞的戒赌鸡汤和阴谋论"
@@ -14,7 +19,9 @@
     "交易和消费装回肉痛感的反向防沉迷插件思路"
   ],
   "branch_stack": [],
-  "completed_lectures": [],
+  "completed_lectures": [
+    "L01"
+  ],
   "review_queue": [
     {
       "lecture": "L01",
@@ -28,25 +35,40 @@
     },
     {
       "lecture": "L01",
-      "concept": "小样本条件偏差（Miller & Sanjurjo 2018：N=3 为 41.7%）",
+      "concept": "小样本截断偏差（Miller & Sanjurjo 2018：N=3 为 41.7% → N=1000 回 50%）",
       "added_at": "2026-12-26"
+    },
+    {
+      "lecture": "L02",
+      "concept": "前景理论两条腿（S 形曲线 + 确定性效应/概率权重；1992 参数 α=0.88, λ=2.25）",
+      "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L02",
+      "concept": "盈利求稳 vs 赌场钱效应的统一解释（是否跌破本金线缓冲垫）",
+      "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L02",
+      "concept": "处置效应（Odean 1998：14.8% vs 9.8%，后续一年收益差 3.4%）与追损螺旋",
+      "added_at": "2026-12-27"
     }
   ],
   "pending_questions": [
-    "L01-Q1：连跌 6 天补仓 vs 连涨 6 天追高机制辨析与成立条件",
-    "L01-Q2：个人亲手挑选引发控制错觉的真实复盘"
+    "L02-Q1：从赌场钱效应滑进亏损追损螺旋的心理账本切换诊断",
+    "L02-Q2：克制处置效应的交易软件持仓界面改造"
   ],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
-  "updated_at": "2026-12-26",
+  "updated_at": "2026-12-27",
   "history": [
     {
       "date": "2026-12-26",
-      "event": "扩充为完整 16 讲并全文改写为自然大白话"
+      "event": "扩充为完整 16 讲，交付 L01 并升级连续滑块截断组件"
     },
     {
-      "date": "2026-12-26",
-      "event": "正式讲授 L01（控制错觉、赌徒谬误与热手效应），产出互动硬币沙盒与 2 张 2x 静图，待思考题复盘"
+      "date": "2026-12-27",
+      "event": "启用三家异构模型互补编队（Gemini 主讲 + GPT-6.3 Astra 逻辑试读盲审 + Claude Opus 5.5 冷血人话主编盲审），初稿经两审返工后正式交付 L02"
     }
   ]
 }

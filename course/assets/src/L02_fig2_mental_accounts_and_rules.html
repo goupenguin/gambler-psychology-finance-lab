@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    zoom: 2;
+    background: #0b1220;
+    font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #f1f5f9;
+    width: 100%;
+    padding: 12px;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .title { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
+  .subtitle { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; color: #6ee7b7;
+    background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.35);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .accts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .acct { border-radius: 10px; padding: 11px 12px; border: 1px solid #334155; }
+  .acct.a1 { background: rgba(59,130,246,0.10); border-color: rgba(59,130,246,0.35); }
+  .acct.a2 { background: rgba(245,158,11,0.10); border-color: rgba(245,158,11,0.38); }
+  .acct.a3 { background: rgba(239,68,68,0.10); border-color: rgba(239,68,68,0.38); }
+  .at { font-size: 12.5px; font-weight: 800; color: #f8fafc; margin-bottom: 4px; }
+  .ap { font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rule { background: rgba(30,41,59,0.72); border: 1px solid #334155; border-radius: 9px; padding: 10px 12px; }
+  .rt { font-size: 12px; font-weight: 800; color: #6ee7b7; margin-bottom: 4px; }
+  .rp { font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="title">大脑里的三本假账，以及反制它的四条落地规矩</div>
+      <div class="subtitle">同一张银行卡里的钱，只因来源不同，大脑就会分别当成“血汗钱”“白捡的钱”和“未结账的亏”</div>
+    </div>
+    <div class="badge">GPF-301 · 第 2 讲图 2</div>
+  </div>
+
+  <div class="accts">
+    <div class="acct a1">
+      <div class="at">① 辛苦攒的本金账</div>
+      <div class="ap">极度怕亏。稍涨一点就怕利润回吐，急着卖出落袋（处置效应）。</div>
+    </div>
+    <div class="acct a2">
+      <div class="at">② 刚赚来的“赌场钱”账</div>
+      <div class="ap">Thaler & Johnson (1990)：先赢 $30 后，愿赌比例从 43% 飙到 70%–82%，牛市最易在此加杠杆。</div>
+    </div>
+    <div class="acct a3">
+      <div class="at">③ 没卖就不算亏的死扛账</div>
+      <div class="ap">Lesieur (1979) 追损螺旋：只要不合上账本就不认输，越跌越想借钱补仓博回本。</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="rule">
+      <div class="rt">规矩 1｜挡住成本价，问“今天现金买不买”</div>
+      <div class="rp">股票不知道你的买入价。今天不愿拿现金新买，不管盈亏都按纪律处理。</div>
+    </div>
+    <div class="rule">
+      <div class="rt">规矩 2｜盈利物理转出，强制并入本金账</div>
+      <div class="rp">大赚后抽出一部分利润转回稳健账户，其余按新净值当本金看，严禁用“利润垫”加杠杆。</div>
+    </div>
+    <div class="rule">
+      <div class="rt">规矩 3｜亏损后临时起意的补仓，锁单 48 小时</div>
+      <div class="rp">分批建仓必须写在买入前；买完后因为跌了不甘心而想摊成本，直接判定为追损。</div>
+    </div>
+    <div class="rule">
+      <div class="rt">规矩 4｜下不去手全割，先砍掉三分之一</div>
+      <div class="rp">先动第一刀打破“必须原样回本”的执念，过两天再处理剩下仓位会轻松很多。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

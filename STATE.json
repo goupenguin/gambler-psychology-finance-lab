@@ -4,7 +4,7 @@
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
   "current_lecture_id": "L03",
-  "status": "L02_completed_ready_for_L03",
+  "status": "L03_delivered_after_cross_model_review",
   "cross_model_faculty": {
     "author_and_visuals": "antigravity/gemini-4-neon",
     "blind_reviewer_logic": "codex/gpt-6.3-astra",
@@ -53,9 +53,27 @@
       "lecture": "L02",
       "concept": "处置效应（Odean 1998：14.8% vs 9.8%，后续一年收益差 3.4%）与追损螺旋",
       "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L03",
+      "concept": "机器迷境（Schüll 2012）与三路径模型（Blaszczynski & Nower 2002）",
+      "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L03",
+      "concept": "最大化平均收益 ≠ 最大化达标概率（Caraco 1980 + 负期望反例 + Haisley 2008 汽车站 0.67 vs 1.27 张）",
+      "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L03",
+      "concept": "双曲贴现冷静期必须配满 24 小时后的纸面硬清单复审（非自动变理性）",
+      "added_at": "2026-12-27"
     }
   ],
-  "pending_questions": [],
+  "pending_questions": [
+    "L03-Q1：自我排查求刺激 vs 求麻木逃避的状态触发时段",
+    "L03-Q2：失眠职场高管凌晨刷永续合约的跨讲状态切换拆解"
+  ],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
   "updated_at": "2026-12-27",
@@ -66,11 +84,11 @@
     },
     {
       "date": "2026-12-27",
-      "event": "启用三家异构模型互补编队（Gemini 主讲 + GPT-6.3 Astra 逻辑试读盲审 + Claude Opus 5.5 冷血人话主编盲审），初稿经两审返工后正式交付 L02"
+      "event": "三家异构模型盲审返工交付 L02 并完成思考题复盘结课"
     },
     {
       "date": "2026-12-27",
-      "event": "完成 L02 思考题复盘（触发 L01 间隔复考：警惕 7 天短线强弱的随机噪音陷阱），L02 结课，待开启 L03"
+      "event": "经 GPT-6.3 Astra 与 Claude Opus 5.5 双盲审返工（补齐负期望小鸟反例、修正冷静期复审规则、核准 Haisley 2008 精确均值 0.67 vs 1.27 张），交付 L03"
     }
   ]
 }

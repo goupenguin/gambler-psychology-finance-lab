@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif);
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--secondary); color: var(--muted-foreground, var(--muted));
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary);
+  }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Tab 1: Spoiler-free independent choices */
+  .q-block {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 9px;
+  }
+  .q-tag { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+  .q-text { font-size: 12.8px; font-weight: 700; margin-bottom: 7px; }
+  .opts2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .opts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  @media (max-width: 520px) { .opts2, .opts3 { grid-template-columns: 1fr; } }
+  .opt-btn {
+    text-align: left; padding: 8px 10px; border-radius: 8px;
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--accent-surface, rgba(59,130,246,0.14)); }
+  .reveal {
+    display: none; margin-top: 9px; padding: 10px 12px; border-radius: 9px;
+    background: var(--secondary); border-left: 3.5px solid var(--warning, #f59e0b);
+    font-size: 12.3px; line-height: 1.6;
+  }
+  .reveal.show { display: block; }
+
+  /* Tab 2: Hungry Bird Slider + Negative-EV Mode Switch */
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .mode-btn {
+    background: var(--secondary); color: var(--foreground); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary); }
+  .slider-card {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 13px; margin-bottom: 10px;
+  }
+  .slider-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .slider-label { font-size: 12.5px; font-weight: 700; }
+  .slider-big { font-size: 16px; font-weight: 800; color: var(--primary); }
+  .slider-input { width: 100%; height: 8px; accent-color: var(--primary); cursor: pointer; }
+  .ticks { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 3px; }
+
+  .bars { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  @media (max-width: 520px) { .bars { grid-template-columns: 1fr; } }
+  .bcard {
+    background: var(--secondary); border: 1.5px solid var(--border); border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .bcard.win { border-color: var(--success, #10b981); }
+  .bcard.gamble { border-color: var(--warning, #f59e0b); }
+  .bh { font-size: 13px; font-weight: 800; margin-bottom: 3px; }
+  .bsub { font-size: 11.3px; color: var(--muted-foreground, var(--muted)); margin-bottom: 7px; }
+  .track { height: 20px; background: var(--card); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 5px; }
+  .fill { height: 100%; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 800; color: #fff; transition: width 0.12s; white-space: nowrap; }
+  .fill.safe { background: var(--success, #10b981); }
+  .fill.risk { background: var(--warning, #f59e0b); }
+  .bnum { font-size: 12px; font-weight: 700; }
+  .takeaway {
+    font-size: 12.3px; padding: 9px 11px; border-radius: 8px;
+    background: var(--secondary); border-left: 3px solid var(--primary);
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="t1">🧪 课前盲选（先独立选，再揭晓实验结果）</button>
+    <button class="tab-btn" data-tab="t2">🎚️ 拖滑块：门槛一高，为什么连负期望都显得诱人</button>
+  </div>
+
+  <!-- TAB 1: 3 truly independent, zero-spoiler questions -->
+  <div class="pane active" id="t1">
+    <div class="q-block">
+      <div class="q-tag">第 1 题（远期选择）</div>
+      <div class="q-text">365 天后拿 100 元，还是 366 天后拿 110 元？</div>
+      <div class="opts2">
+        <button class="opt-btn" data-q="1" data-v="100">365 天后拿 100 元</button>
+        <button class="opt-btn" data-q="1" data-v="110">多等一天，366 天后拿 110 元</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-tag">第 2 题（眼前选择）</div>
+      <div class="q-text">今天立刻拿 100 元，还是明天拿 110 元？</div>
+      <div class="opts2">
+        <button class="opt-btn" data-q="2" data-v="100">今天立刻拿 100 元</button>
+        <button class="opt-btn" data-q="2" data-v="110">多等一天，明天拿 110 元</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-tag">第 3 题（匹兹堡汽车站 79 人实验）</div>
+      <div class="q-text">问卷其他内容不变，只把年收入第一档从“低于 1 万美元”改成“低于 10 万美元”，受试者买刮刮乐的数量会怎么变？</div>
+      <div class="opts3">
+        <button class="opt-btn" data-q="3" data-v="down">变少</button>
+        <button class="opt-btn" data-q="3" data-v="same">基本不变</button>
+        <button class="opt-btn" data-q="3" data-v="up">变多</button>
+      </div>
+    </div>
+
+    <div class="reveal" id="quizReveal"></div>
+  </div>
+
+  <!-- TAB 2: Continuous Slider with Equal-EV vs Negative-EV switch -->
+  <div class="pane" id="t2">
+    <div class="mode-row">
+      <button class="mode-btn active" data-mode="equal">模式 A：等期望教学模型（50%给9 / 50%给1，均值=5）</button>
+      <button class="mode-btn" data-mode="negev">模式 B：负期望彩票模型（10%给9 / 90%给1，均值仅 1.8）</button>
+    </div>
+
+    <div class="slider-card">
+      <div class="slider-top">
+        <div class="slider-label">左右拖动滑块，改变“今晚必须达标的最低门槛”</div>
+        <div class="slider-big">门槛：<span id="needDisp">4.0</span> 份</div>
+      </div>
+      <input id="needRange" class="slider-input" type="range" min="2" max="9" step="0.5" value="4">
+      <div class="ticks">
+        <span>2 份（充裕）</span>
+        <span>5 份（稳定盆上限）</span>
+        <span>7 份（稳盆不达标）</span>
+        <span>9 份（极高门槛）</span>
+      </div>
+    </div>
+
+    <div class="bars">
+      <div class="bcard" id="cardSafe">
+        <div class="bh">🍚 稳定食盆（稳稳给 5 份）</div>
+        <div class="bsub">期望均值 = 5.0 份，波动 = 0（教学简化模型）</div>
+        <div class="track"><div class="fill safe" id="fillSafe"></div></div>
+        <div class="bnum" id="numSafe">达标概率：100%</div>
+      </div>
+
+      <div class="bcard" id="cardRisk">
+        <div class="bh" id="riskTitle">🎲 高波动食盆（50%给9，50%给1）</div>
+        <div class="bsub" id="riskSub">期望均值 = 5.0 份，大起大落</div>
+        <div class="track"><div class="fill risk" id="fillRisk"></div></div>
+        <div class="bnum" id="numRisk">达标概率：50%</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="birdVerdict"></div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+const picks = { 1: null, 2: null, 3: null };
+document.querySelectorAll('#t1 .opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.dataset.q, v = btn.dataset.v;
+    picks[q] = v;
+    document.querySelectorAll(`#t1 .opt-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (picks[1] && picks[2] && picks[3]) {
+      const box = document.getElementById('quizReveal');
+      const reversed = (picks[1] === '110' && picks[2] === '100');
+      const t1Msg = reversed
+        ? '你在前两题里出现了经典的双曲贴现“偏好逆转”（远期愿等一天，眼前立刻要拿 100）。'
+        : `你在前两题保持了一致（远期选 ${picks[1]}、眼前选 ${picks[2]}），但现实中很多人放到眼前就会临时变卦。`;
+      box.innerHTML = `💡 <strong>实验揭晓：</strong> ${t1Msg} 第 3 题的实测结果（Haisley et al., 2008，79 人）是<strong>变多</strong>：对照组平均买 <strong>0.67 张</strong>，实验组平均买 <strong>1.27 张</strong>（几乎翻倍）。点上方第二个标签页，拖动滑块体会“达标门槛”怎么扭转风险偏好。`;
+      box.classList.add('show');
+    }
+  });
+});
+
+let curMode = 'equal';
+const needRange = document.getElementById('needRange');
+
+function renderBird() {
+  const need = Number(needRange.value);
+  document.getElementById('needDisp').textContent = need.toFixed(1);
+  const pSafe = need <= 5 ? 100 : 0;
+  let pRisk, riskTitle, riskSub;
+  if (curMode === 'equal') {
+    pRisk = need <= 1 ? 100 : (need <= 9 ? 50 : 0);
+    riskTitle = '🎲 高波动食盆（50%给9，50%给1）';
+    riskSub = '期望均值 = 5.0 份（与稳定盆相等）';
+  } else {
+    pRisk = need <= 1 ? 100 : (need <= 9 ? 10 : 0);
+    riskTitle = '🎟️ 负期望赌盆（10%给9，90%给1）';
+    riskSub = '期望均值仅 1.8 份（远低于稳定盆 5.0 份）';
+  }
+  document.getElementById('riskTitle').textContent = riskTitle;
+  document.getElementById('riskSub').textContent = riskSub;
+
+  const fillSafe = document.getElementById('fillSafe');
+  const fillRisk = document.getElementById('fillRisk');
+  fillSafe.style.width = Math.max(pSafe, 2) + '%';
+  fillSafe.textContent = pSafe > 0 ? pSafe + '%' : '';
+  fillRisk.style.width = Math.max(pRisk, 2) + '%';
+  fillRisk.textContent = pRisk > 0 ? pRisk + '%' : '';
+  document.getElementById('numSafe').textContent = `达标概率：${pSafe}%`;
+  document.getElementById('numRisk').textContent = `达标概率：${pRisk}%`;
+
+  document.getElementById('cardSafe').classList.toggle('win', pSafe >= pRisk);
+  document.getElementById('cardRisk').classList.toggle('gamble', pRisk > pSafe);
+
+  const v = document.getElementById('birdVerdict');
+  if (need <= 5) {
+    v.innerHTML = `<strong>正预算区间（门槛 ${need.toFixed(1)} ≤ 5）：</strong> 稳定食盆 100% 达标，高波动方案不仅有失败风险${curMode==='negev'?'、平均期望还惨跌到 1.8 份':''}，稳健路线完胜。`;
+  } else if (curMode === 'equal') {
+    v.innerHTML = `<strong>跨过临界线（门槛 ${need.toFixed(1)} > 5）：</strong> 稳定食盆达标率直接归零，高波动方案虽然凶险，却是唯一保留 <strong>50% 达标机会</strong>的选项。`;
+  } else {
+    v.innerHTML = `<strong>看负期望的陷阱（门槛 ${need.toFixed(1)} > 5）：</strong> 哪怕赌盆平均期望只有可怜的 <strong>1.8 份</strong>（长赌必输），只要心里锁死了“必须 ≥ ${need.toFixed(1)} 份”的硬门槛，它依然是唯一保留 <strong>10% 达标概率</strong>的通道——这就是为什么现实中必须警惕把可调整的焦虑目标当成必死门槛。`;
+  }
+}
+
+document.querySelectorAll('.mode-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curMode = b.dataset.mode;
+    renderBird();
+  });
+});
+needRange.addEventListener('input', renderBird);
+renderBird();
+</script>
+</body>
+</html>

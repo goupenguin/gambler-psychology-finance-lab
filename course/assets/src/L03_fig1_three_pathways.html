@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    zoom: 2;
+    background: #0b1220;
+    font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #f1f5f9;
+    width: 100%;
+    padding: 12px;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .title { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
+  .subtitle { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; color: #93c5fd;
+    background: rgba(59,130,246,0.16); border: 1px solid rgba(59,130,246,0.35);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; }
+  .col { border-radius: 10px; padding: 13px 13px; border: 1px solid #334155; display: flex; flex-direction: column; gap: 8px; }
+  .c1 { background: rgba(59,130,246,0.10); border-color: rgba(59,130,246,0.36); }
+  .c2 { background: rgba(168,85,247,0.11); border-color: rgba(168,85,247,0.38); }
+  .c3 { background: rgba(239,68,68,0.10); border-color: rgba(239,68,68,0.36); }
+  .tag { font-size: 11px; font-weight: 700; }
+  .c1 .tag { color: #93c5fd; }
+  .c2 .tag { color: #d8b4fe; }
+  .c3 .tag { color: #fca5a5; }
+  .h { font-size: 14px; font-weight: 800; color: #f8fafc; }
+  .p { font-size: 11.6px; color: #cbd5e1; line-height: 1.55; }
+  .box { background: rgba(15,23,42,0.78); border-radius: 7px; padding: 8px 9px; font-size: 11.3px; color: #e2e8f0; line-height: 1.5; }
+  .box strong { color: #fde68a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="title">失控的不只是贪财：赌博成瘾三路径与交易里的三种画像</div>
+      <div class="subtitle">Blaszczynski & Nower (2002, Addiction) 三路径模型 × 舒尔《运气的诱饵》田野发现</div>
+    </div>
+    <div class="badge">GPF-301 · 第 3 讲图 1</div>
+  </div>
+
+  <div class="cols">
+    <div class="col c1">
+      <div class="tag">路径 1 · 行为条件化型</div>
+      <div class="h">娱乐开局，被习惯驯化</div>
+      <div class="p">原本心理健康、不算冲动。被不定时奖励、控制错觉和亏后追损一步步带偏。</div>
+      <div class="box"><strong>交易对应：</strong>原本稳重的上班族，偶然打板赚了一次快钱，慢慢陷进高频短线。</div>
+      <div class="box"><strong>拆解重点：</strong>用数学认知纠偏 + 外部账户规矩（拉长周期、冷却锁）。</div>
+    </div>
+
+    <div class="col c2">
+      <div class="tag">路径 2 · 情绪脆弱逃避型</div>
+      <div class="h">不图赢钱，图“脑袋放空”</div>
+      <div class="p">自带焦虑、抑郁或高压。追求舒尔所说的“机器迷境”，甚至嫌中大奖打断节奏。</div>
+      <div class="box"><strong>交易对应：</strong>哪怕开极小仓位，也要凌晨刷 K 线找麻木感，一停下来心里就发慌。</div>
+      <div class="box"><strong>拆解重点：</strong>先处理失眠、孤独与现实压力，别拿行情软件当情绪止痛药。</div>
+    </div>
+
+    <div class="col c3">
+      <div class="tag">路径 3 · 反社会冲动型</div>
+      <div class="h">高度冲动，追强烈刺激</div>
+      <div class="p">自幼冲动、坐不住，常伴注意力缺陷或反社会/违规行为，对高生理刺激渴求极强。</div>
+      <div class="box"><strong>交易对应：</strong>耐不住宽基的慢节奏，易被高波动妖股、末日期权和极高杠杆吸引。</div>
+      <div class="box"><strong>拆解重点：</strong>物理切断杠杆权限与大额授信，把娱乐仓与主仓彻底隔开（注：临床分型不作自诊）。</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

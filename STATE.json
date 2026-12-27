@@ -3,8 +3,8 @@
   "course_title": "从赌徒心理、脑科学到金融圈（16 讲跨学科研讨课）",
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
-  "current_lecture_id": "L02",
-  "status": "L02_delivered_after_cross_model_review",
+  "current_lecture_id": "L03",
+  "status": "L02_completed_ready_for_L03",
   "cross_model_faculty": {
     "author_and_visuals": "antigravity/gemini-4-neon",
     "blind_reviewer_logic": "codex/gpt-6.3-astra",
@@ -20,7 +20,8 @@
   ],
   "branch_stack": [],
   "completed_lectures": [
-    "L01"
+    "L01",
+    "L02"
   ],
   "review_queue": [
     {
@@ -54,10 +55,7 @@
       "added_at": "2026-12-27"
     }
   ],
-  "pending_questions": [
-    "L02-Q1：从赌场钱效应滑进亏损追损螺旋的心理账本切换诊断",
-    "L02-Q2：克制处置效应的交易软件持仓界面改造"
-  ],
+  "pending_questions": [],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
   "updated_at": "2026-12-27",
@@ -69,6 +67,10 @@
     {
       "date": "2026-12-27",
       "event": "启用三家异构模型互补编队（Gemini 主讲 + GPT-6.3 Astra 逻辑试读盲审 + Claude Opus 5.5 冷血人话主编盲审），初稿经两审返工后正式交付 L02"
+    },
+    {
+      "date": "2026-12-27",
+      "event": "完成 L02 思考题复盘（触发 L01 间隔复考：警惕 7 天短线强弱的随机噪音陷阱），L02 结课，待开启 L03"
     }
   ]
 }

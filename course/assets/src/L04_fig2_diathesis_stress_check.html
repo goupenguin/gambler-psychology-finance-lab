@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    zoom: 2;
+    background: #0b1220;
+    font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+    color: #f1f5f9;
+    width: 100%;
+    padding: 12px;
+  }
+  .card {
+    background: #0f172a;
+    border: 1px solid #263449;
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 13px; }
+  .title { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
+  .subtitle { font-size: 12px; color: #94a3b8; margin-top: 3px; }
+  .badge {
+    font-size: 11px; font-weight: 700; color: #6ee7b7;
+    background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.35);
+    padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .cups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 12px; }
+  .cc { border-radius: 10px; padding: 12px; border: 1px solid #334155; background: rgba(30,41,59,0.6); text-align: center; }
+  .cc-t { font-size: 12.5px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+  .glass {
+    position: relative; width: 96px; height: 102px; margin: 0 auto 8px auto;
+    border: 2px solid #475569; border-top: none; border-radius: 0 0 10px 10px;
+    background: #0b1220; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .rline { position: absolute; top: 14px; left: 0; right: 0; border-top: 1.8px dashed #ef4444; z-index: 4; }
+  .ws { width: 100%; background: #f59e0b; opacity: 0.88; font-size: 9.5px; font-weight: 700; color: #0f172a; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 5px; }
+  .wb { width: 100%; background: #3b82f6; opacity: 0.88; font-size: 9.5px; font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .cc-p { font-size: 11.3px; color: #cbd5e1; line-height: 1.5; text-align: left; }
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .r { background: rgba(16,185,129,0.09); border: 1px solid rgba(16,185,129,0.32); border-radius: 9px; padding: 9px 11px; font-size: 11.5px; color: #cbd5e1; line-height: 1.5; }
+  .r strong { color: #6ee7b7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="title">素质—压力模型（教学示意）：为什么基因不是宿命，冷静人也会破防？</div>
+      <div class="subtitle">像装着水的杯子一样理解：蓝色 = 先天倾向，橙色 = 近期压力与授信诱因，红虚线 = 示意警戒线（非个人测量工具）</div>
+    </div>
+    <div class="badge">GPF-301 · 第 4 讲图 2</div>
+  </div>
+
+  <div class="cups">
+    <div class="cc">
+      <div class="cc-t">① 高倾向 + 外部隔离</div>
+      <div class="glass"><div class="rline"></div><div class="ws" style="height:16px;">低压</div><div class="wb" style="height:56px;">先天高</div></div>
+      <div class="cc-p">天生偏爱刺激，但主动远离杠杆、不碰赌场，水位稳稳压在红线下面。</div>
+    </div>
+    <div class="cc">
+      <div class="cc-t">② 低倾向 + 高压叠加</div>
+      <div class="glass"><div class="rline"></div><div class="ws" style="height:72px;">变故+熬夜+授信</div><div class="wb" style="height:22px;">先天低</div></div>
+      <div class="cc-p">平时冷静，遇上熬夜、变故叠加高额授信，同样可能跨过警戒线。</div>
+    </div>
+    <div class="cc">
+      <div class="cc-t">③ 高倾向 + 短期诱因</div>
+      <div class="glass"><div class="rline"></div><div class="ws" style="height:40px;">连亏 / 焦虑</div><div class="wb" style="height:56px;">先天高</div></div>
+      <div class="cc-p">原本水位已偏高，遇上短期连亏或装上高频合约软件，很容易迅速漫出。</div>
+    </div>
+  </div>
+
+  <div class="rules">
+    <div class="r"><strong>防线 1｜写死禁交易红灯清单：</strong>连续三天睡不够 6 小时、重大情绪冲突、饮酒或刚大盈大亏，当周只自动定投不手动开仓。</div>
+    <div class="r"><strong>防线 2｜不花本金分流刺激需求：</strong>把竞技感与解闷出口移到运动、策略游戏或无本金回测，别拿真钱账户找心跳。</div>
+  </div>
+</div>
+</body>
+</html>

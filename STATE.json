@@ -4,11 +4,11 @@
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
   "current_lecture_id": "L04",
-  "status": "L03_completed_ready_for_L04",
+  "status": "L04_delivered_after_cross_model_review",
   "cross_model_faculty": {
     "author_and_visuals": "antigravity/gemini-4-neon",
     "blind_reviewer_logic": "codex/gpt-6.3-astra",
-    "blind_reviewer_humanizer": "antigravity/claude-opus-5-5"
+    "blind_reviewer_humanizer": "antigravity/claude-opus-5-5 (fallback: deepseek_api/deepseek-v4-pro)"
   },
   "learner_baseline_skip_list": [
     "入门级金融名词解释",
@@ -67,14 +67,32 @@
     },
     {
       "lecture": "L03",
-      "concept": "双曲贴现冷静期必须配满 24 小时后的纸面硬清单复审（非自动变理性）",
+      "concept": "双曲贴现冷静期必须配满 24 小时后的纸面硬清单复审",
       "added_at": "2026-12-27"
+    },
+    {
+      "lecture": "L04",
+      "concept": "群体遗传度（Slutske 2010 49.2%; Cesarini 2010 25%）不等于个人宿命",
+      "added_at": "2026-12-29"
+    },
+    {
+      "lecture": "L04",
+      "concept": "芬兰超速罚单与股票交易次数（Grinblatt & Keloharju 2009：每多一张约多 7%）",
+      "added_at": "2026-12-29"
+    },
+    {
+      "lecture": "L04",
+      "concept": "素质—压力模型（先天倾向 × 近期压力叠加）与禁交易红灯清单",
+      "added_at": "2026-12-29"
     }
   ],
-  "pending_questions": [],
+  "pending_questions": [
+    "L04-Q1：冷静人的高压压力测试与禁交易红灯规矩",
+    "L04-Q2：交易软件中放大感觉寻求高频操作的界面设计观察"
+  ],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-29",
   "history": [
     {
       "date": "2026-12-26",
@@ -82,15 +100,11 @@
     },
     {
       "date": "2026-12-27",
-      "event": "三家异构模型盲审返工交付 L02 并完成思考题复盘结课"
-    },
-    {
-      "date": "2026-12-27",
-      "event": "经 GPT-6.3 Astra 与 Claude Opus 5.5 双盲审返工（补齐负期望小鸟反例、修正冷静期复审规则、核准 Haisley 2008 精确均值 0.67 vs 1.27 张），交付 L03"
+      "event": "三家异构模型盲审返工交付 L02、L03"
     },
     {
       "date": "2026-12-29",
-      "event": "完成 L03 思考题复盘（用户准确拆出逃避→机器迷境→不服气追损→加杠杆降容错率至爆仓成为时间问题；反馈热身卡片需自带完整情境说明已沉淀至 Skill），L03 结课，待开启 L04"
+      "event": "经 GPT-6.3 Astra 与 DeepSeek-V4-Pro（替补 Claude 额度受限）双盲审返工，修正 4 处论文引用与数字、清零生造词至 100/100，交付 L04（第一单元收官）"
     }
   ]
 }

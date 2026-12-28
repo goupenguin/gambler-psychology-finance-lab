@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif);
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    background: var(--secondary); color: var(--muted-foreground, var(--muted));
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--primary); color: var(--primary-foreground, #fff); border-color: var(--primary);
+  }
+  .pane { display: none; }
+  .pane.active { display: block; }
+
+  /* Tab 1: Self-contained warmup */
+  .intro {
+    font-size: 12.5px; color: var(--muted-foreground, var(--muted));
+    margin-bottom: 10px;
+  }
+  .q-block {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 11px 13px; margin-bottom: 10px;
+  }
+  .q-tag { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 4px; }
+  .q-ctx { font-size: 12.2px; color: var(--muted-foreground, var(--muted)); margin-bottom: 6px; line-height: 1.55; }
+  .q-text { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  .opts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+  @media (max-width: 560px) { .opts3 { grid-template-columns: 1fr; } }
+  .opt-btn {
+    text-align: left; padding: 8px 10px; border-radius: 8px;
+    background: var(--card); border: 1.5px solid var(--border);
+    color: var(--foreground); font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  .opt-btn:hover { border-color: var(--primary); }
+  .opt-btn.selected { border-color: var(--primary); background: var(--accent-surface, rgba(59,130,246,0.14)); }
+  .reveal {
+    display: none; margin-top: 10px; padding: 10px 12px; border-radius: 9px;
+    background: var(--secondary); border-left: 3.5px solid var(--warning, #f59e0b);
+    font-size: 12.3px; line-height: 1.6;
+  }
+  .reveal.show { display: block; }
+
+  /* Tab 2: Diathesis-Stress Schematic */
+  .disclaimer {
+    font-size: 11.8px; color: var(--muted-foreground, var(--muted));
+    background: var(--secondary); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 11px; margin-bottom: 10px; line-height: 1.5;
+  }
+  .cup-layout { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 14px; align-items: stretch; }
+  @media (max-width: 560px) { .cup-layout { grid-template-columns: 1fr; } }
+  .sliders { display: flex; flex-direction: column; gap: 10px; }
+  .scard {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; font-size: 12.5px; }
+  .sval { font-size: 15px; font-weight: 800; }
+  .sinput { width: 100%; height: 8px; accent-color: var(--primary); cursor: pointer; }
+  .shint { font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 3px; }
+  .preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pbtn {
+    background: var(--secondary); color: var(--foreground); border: 1px solid var(--border);
+    border-radius: 7px; padding: 5px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+  }
+  .pbtn:hover { border-color: var(--primary); }
+
+  .cup-card {
+    background: var(--secondary); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  }
+  .cup-title { font-size: 12px; font-weight: 700; color: var(--muted-foreground, var(--muted)); margin-bottom: 6px; }
+  .cup-box {
+    position: relative; width: 132px; height: 158px;
+    border: 2.5px solid var(--border); border-top: none; border-radius: 0 0 14px 14px;
+    background: var(--card); overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .redline {
+    position: absolute; top: 24px; left: 0; right: 0;
+    border-top: 2px dashed var(--destructive, #ef4444); z-index: 3;
+  }
+  .redlabel {
+    position: absolute; top: 5px; right: 5px; font-size: 10px; font-weight: 800;
+    color: var(--destructive, #ef4444); z-index: 4;
+  }
+  .water-stress {
+    width: 100%; background: var(--warning, #f59e0b); opacity: 0.85;
+    transition: height 0.12s; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #0f172a; overflow: hidden;
+  }
+  .water-base {
+    width: 100%; background: var(--primary, #3b82f6); opacity: 0.88;
+    transition: height 0.12s; display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff; overflow: hidden;
+  }
+  .cup-status { margin-top: 8px; text-align: center; font-size: 12px; font-weight: 800; }
+  .takeaway {
+    margin-top: 10px; font-size: 12.2px; padding: 9px 11px; border-radius: 8px;
+    background: var(--secondary); border-left: 3px solid var(--primary);
+  }
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="t1">🧪 课前热身盲猜（先读两个研究背景再选）</button>
+    <button class="tab-btn" data-tab="t2">🎚️ 拖滑块示意：素质—压力模型怎么叠加</button>
+  </div>
+
+  <!-- TAB 1: Self-contained, balanced, zero-spoiler -->
+  <div class="pane active" id="t1">
+    <div class="intro">先别往下翻正文，读完下面两段真实研究背景，凭第一直觉各点一个选项，点完揭晓实证数据。</div>
+
+    <div class="q-block">
+      <div class="q-tag">热身题 1 · 澳大利亚 4,764 名双胞胎研究（Slutske et al., 2010）</div>
+      <div class="q-ctx">学者对比了来自 2,889 对双胞胎的成年人，把“人与人之间赌博失控易感性的差异”拆成三部分：遗传因素、原生家庭共同成长环境、个人独有经历与测量误差。</div>
+      <div class="q-text">猜一下，统计结果里占比最大的组合更接近哪一种？</div>
+      <div class="opts3">
+        <button class="opt-btn" data-q="1" data-v="A">共同家庭环境占大头，遗传占很小一部分</button>
+        <button class="opt-btn" data-q="1" data-v="B">遗传和个人独有经历各占约一半，共同家庭环境很弱</button>
+        <button class="opt-btn" data-q="1" data-v="C">三项比例差不多，各占三分之一左右</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-tag">热身题 2 · 芬兰全国股票账户 × 交通罚单研究（Grinblatt & Keloharju, 2009）</div>
+      <div class="q-ctx">两位金融学者把芬兰全国投资者的真实股票交易记录，和官方交警系统的超速罚单记录匹配到了一起，并且控制了年龄、收入、财富和职业。</div>
+      <div class="q-text">猜一下，平时开车超速罚单更多的人，在股市里的交易次数会怎样？</div>
+      <div class="opts3">
+        <button class="opt-btn" data-q="2" data-v="low">交易更少</button>
+        <button class="opt-btn" data-q="2" data-v="same">差不多</button>
+        <button class="opt-btn" data-q="2" data-v="high">交易更频繁</button>
+      </div>
+    </div>
+
+    <div class="reveal" id="quizReveal"></div>
+  </div>
+
+  <!-- TAB 2: Diathesis-Stress Schematic -->
+  <div class="pane" id="t2">
+    <div class="disclaimer">
+      <strong>说明：</strong>这是帮助理解的示意图。数字和 85% 警戒线都是为了方便演示设的，不能拿来预测个人会不会失控；现实里遗传倾向与环境压力可能相互放大，并非简单线性相加。
+    </div>
+
+    <div class="cup-layout">
+      <div class="sliders">
+        <div class="scard">
+          <div class="stop">
+            <strong>🔵 滑块 1：先天倾向与性格底色（示意值）</strong>
+            <span class="sval" style="color:var(--primary,#3b82f6);" id="baseDisp">25%</span>
+          </div>
+          <input id="baseRange" class="sinput" type="range" min="10" max="75" step="5" value="25">
+          <div class="shint">左 = 天生情绪稳、耐得住无聊；右 = 高感觉寻求或持续冲动特质</div>
+        </div>
+
+        <div class="scard">
+          <div class="stop">
+            <strong>🟠 滑块 2：近期压力、失眠与授信诱因（示意值）</strong>
+            <span class="sval" style="color:var(--warning,#f59e0b);" id="stressDisp">20%</span>
+          </div>
+          <input id="stressRange" class="sinput" type="range" min="0" max="80" step="5" value="20">
+          <div class="shint">工作变故、连续熬夜、孤独、身边晒收益截图、手握大额授信</div>
+        </div>
+
+        <div class="preset-row">
+          <button class="pbtn" data-b="20" data-s="15">冷静人的日常</button>
+          <button class="pbtn" data-b="20" data-s="75">冷静人遇高压叠加</button>
+          <button class="pbtn" data-b="65" data-s="10">高倾向但做外部隔离</button>
+          <button class="pbtn" data-b="65" data-s="45">高倾向遇小波动</button>
+        </div>
+      </div>
+
+      <div class="cup-card">
+        <div class="cup-title">示意警戒线 = 85%</div>
+        <div class="cup-box">
+          <div class="redlabel">警戒线</div>
+          <div class="redline"></div>
+          <div class="water-stress" id="wStress"></div>
+          <div class="water-base" id="wBase"></div>
+        </div>
+        <div class="cup-status" id="cupStatus">示意水位较低（45%）</div>
+      </div>
+    </div>
+
+    <div class="takeaway" id="cupVerdict"></div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+const picks = { 1: null, 2: null };
+document.querySelectorAll('#t1 .opt-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.dataset.q, v = btn.dataset.v;
+    picks[q] = v;
+    document.querySelectorAll(`#t1 .opt-btn[data-q="${q}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    if (picks[1] && picks[2]) {
+      const box = document.getElementById('quizReveal');
+      box.innerHTML = '💡 <strong>实证结果揭晓：</strong> 第 1 题对应 <strong>第二项</strong>——Slutske 等人 (2010) 估计遗传因素约占 <strong>49.2%</strong>（95% 置信区间 26.7%–60.9%），个人独有经历与测量误差占约 <strong>50.8%</strong>，共同家庭环境未见明确独立证据；第 2 题对应 <strong>交易更频繁</strong>——Grinblatt & Keloharju (2009) 发现每多一张超速罚单，股票交易次数大约多 <strong>7%</strong>。切到上方第二个标签页，拖动滑块体会先天倾向和外部压力怎么叠加。';
+      box.classList.add('show');
+    }
+  });
+});
+
+const baseRange = document.getElementById('baseRange');
+const stressRange = document.getElementById('stressRange');
+
+function renderCup() {
+  const b = Number(baseRange.value);
+  const s = Number(stressRange.value);
+  const total = b + s;
+  document.getElementById('baseDisp').textContent = b + '%';
+  document.getElementById('stressDisp').textContent = s + '%';
+
+  const scale = 1.58;
+  const hBase = Math.min(158, b * scale);
+  const hStress = Math.min(158 - hBase, s * scale);
+  const wb = document.getElementById('wBase');
+  const ws = document.getElementById('wStress');
+  wb.style.height = hBase + 'px';
+  wb.textContent = b >= 15 ? `先天 ${b}%` : '';
+  ws.style.height = hStress + 'px';
+  ws.textContent = s >= 15 ? `压力 ${s}%` : '';
+
+  const st = document.getElementById('cupStatus');
+  const vd = document.getElementById('cupVerdict');
+  if (total < 65) {
+    st.textContent = `示意水位较低（${total}%）`;
+    st.style.color = 'var(--success, #10b981)';
+    vd.innerHTML = '<strong>距离示意警戒线还有余量：</strong> 就算先天倾向偏高，主动远离高频杠杆和熬夜高压，水位依然能稳稳压在红线下面。';
+  } else if (total < 85) {
+    st.textContent = `接近示意警戒线（${total}%）`;
+    st.style.color = 'var(--warning, #f59e0b)';
+    vd.innerHTML = '<strong>黄灯提醒阶段：</strong> 这时容易冒出“就破例玩一把小单”的想法，适合立刻启动禁交易红灯清单，先给压力降档。';
+  } else {
+    st.textContent = `达到示意警戒线（${total}%）`;
+    st.style.color = 'var(--destructive, #ef4444)';
+    vd.innerHTML = '<strong>跨过演示红线：</strong> 哪怕原本水位很低、平时冷静的人，短期连续叠加上失眠、重大变故和高额授信，水位同样可能漫过杯口。';
+  }
+}
+
+document.querySelectorAll('.pbtn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    baseRange.value = btn.dataset.b;
+    stressRange.value = btn.dataset.s;
+    renderCup();
+  });
+});
+baseRange.addEventListener('input', renderCup);
+stressRange.addEventListener('input', renderCup);
+renderCup();
+</script>
+</body>
+</html>

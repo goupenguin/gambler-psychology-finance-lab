@@ -3,8 +3,8 @@
   "course_title": "从赌徒心理、脑科学到金融圈（16 讲跨学科研讨课）",
   "skill_engine": "../deep-seminar-skill/SKILL.md",
   "total_lectures": 16,
-  "current_lecture_id": "L03",
-  "status": "L03_delivered_after_cross_model_review",
+  "current_lecture_id": "L04",
+  "status": "L03_completed_ready_for_L04",
   "cross_model_faculty": {
     "author_and_visuals": "antigravity/gemini-4-neon",
     "blind_reviewer_logic": "codex/gpt-6.3-astra",
@@ -21,7 +21,8 @@
   "branch_stack": [],
   "completed_lectures": [
     "L01",
-    "L02"
+    "L02",
+    "L03"
   ],
   "review_queue": [
     {
@@ -70,10 +71,7 @@
       "added_at": "2026-12-27"
     }
   ],
-  "pending_questions": [
-    "L03-Q1：自我排查求刺激 vs 求麻木逃避的状态触发时段",
-    "L03-Q2：失眠职场高管凌晨刷永续合约的跨讲状态切换拆解"
-  ],
+  "pending_questions": [],
   "master_coursebook_path": "MASTER_COURSEBOOK.md",
   "auto_sync_after_every_turn": true,
   "updated_at": "2026-12-27",
@@ -89,6 +87,10 @@
     {
       "date": "2026-12-27",
       "event": "经 GPT-6.3 Astra 与 Claude Opus 5.5 双盲审返工（补齐负期望小鸟反例、修正冷静期复审规则、核准 Haisley 2008 精确均值 0.67 vs 1.27 张），交付 L03"
+    },
+    {
+      "date": "2026-12-29",
+      "event": "完成 L03 思考题复盘（用户准确拆出逃避→机器迷境→不服气追损→加杠杆降容错率至爆仓成为时间问题；反馈热身卡片需自带完整情境说明已沉淀至 Skill），L03 结课，待开启 L04"
     }
   ]
 }

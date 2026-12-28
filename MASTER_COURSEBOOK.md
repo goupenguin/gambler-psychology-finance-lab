@@ -11,8 +11,8 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `L01` | ✅ 已结课 | 一、人脑与随机性 | 控制错觉、赌徒谬误与热手效应 | Langer (1975); Tversky & Kahneman (1971); Miller & Sanjurjo (2018) |
 | `L02` | ✅ 已结课 | 一、人脑与随机性 | 前景理论、心理账户与翻本执念 | Kahneman & Tversky (1979/1992); Thaler (1985/1990); Odean (1998); Lesieur (1979) |
-| `L03` | 🟡 已讲完，待讨论思考题 | 一、人脑与随机性 | 两类动机、三条路径与穷人/精英翻车 | Blaszczynski & Nower (2002); Schüll (2012); Caraco (1980); Haisley (2008); Ainslie (1975/2001) |
-| `L04` | ⏳ 待开启 | 一、人脑与随机性 | 基因、性格与高压期：为什么有人玩两把就腻？ | Slutske et al. (2010) 双生子研究; ADHD 与压力代偿实证 |
+| `L03` | ✅ 已结课 | 一、人脑与随机性 | 两类动机、三条路径与穷人/精英翻车 | Blaszczynski & Nower (2002); Schüll (2012); Caraco (1980); Haisley (2008); Ainslie (1975/2001) |
+| `L04` | 🟢 待开讲 | 一、人脑与随机性 | 基因、性格与高压期：为什么有人玩两把就腻？ | Slutske et al. (2010) 双生子研究; ADHD 与压力代偿实证 |
 | `L05` | ⏳ 待开启 | 二、赌场与大脑 | 老虎机怎么哄人开心着输钱（伪装亏损/筹码） | Schüll (2012)《运气的诱饵》; Dixon (2010); Clark (2009); Prelec & Loewenstein (1998) |
 | `L06` | ⏳ 待开启 | 二、赌场与大脑 | 多巴胺、“想要 ≠ 喜欢”与帕金森药片病例 | Schultz (1997); Robinson & Berridge (1993); Dodd et al. (2005); 《多巴胺国度》 |
 | `L07` | ⏳ 待开启 | 二、赌场与大脑 | 大脑油门、脑岛免疫赌徒谬误与熬夜失灵 | Clark et al. (2014) *PNAS*; Kuhnen & Knutson (2005); Bechara & Damasio (1994); Venkatraman (2007) |
